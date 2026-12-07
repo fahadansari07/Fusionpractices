@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import categories from '../../../data/categories.json';
+import { postsIn, decode, card } from '../../../lib/content';
+
+// Only categories with posts get an archive (WP post count; Audit §9 #8: empty terms are not built).
+export function getStaticPaths() {
+  return categories.filter((c) => c.count > 0).map((c) => ({ params: { slug: c.path.replace(/^\/blog\/category\/|\/$/g, '') }, props: { c } }));
+}
+const { c } = Astro.props;
+const name = decode(c.name);
+// A parent category also lists posts from its sub-categories, as on WordPress.
+const list = postsIn(c.path);
+const description = decode(c.description || '') || `Fusion Practices blog posts about ${name}: Oracle Cloud ERP, HCM and EPM insights from our consultants.`;
+---
+<Base title={`${name} Archives - Fusion Practices`} description={description} breadcrumbs={[['Blogs', '/blogs/'], [name, c.path]]}>
+  <section class="s" style="background-color:#0c173e;padding:60px 0">
+    <div class="r dark" style="flex-direction:column">
+      <h1 style="color:#fff">{name}</h1>
+      <p>{list.length} {list.length === 1 ? 'post' : 'posts'} in this category. <a href="/blogs/">See all blogs</a></p>
+    </div>
+  </section>
+  <section class="s" style="padding:60px 0">
+    <div class="r"><div class="c" style="--w:100%">
+      <div class="cards" set:html={list.map(card).join('')} />
+    </div></div>
+  </section>
+</Base>

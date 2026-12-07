@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import tags from '../../../data/tags.json';
+import { posts, decode, card } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return tags.map((t) => ({ params: { slug: t.path.replace(/^\/blog\/tag\/|\/$/g, '') }, props: { t } }));
+}
+const { t } = Astro.props;
+const name = decode(t.name);
+const list = posts.filter((p) => t.posts.includes(p.path));
+---
+<Base title={`${name} Archives - Fusion Practices`} description={`Fusion Practices blog posts tagged ${name}.`} breadcrumbs={[['Blogs', '/blogs/'], [name, t.path]]}>
+  <section class="s" style="background-color:#0c173e;padding:60px 0">
+    <div class="r dark" style="flex-direction:column">
+      <h1 style="color:#fff">{name}</h1>
+      <p>{list.length} {list.length === 1 ? 'post' : 'posts'} tagged {name}. <a href="/blogs/">See all blogs</a></p>
+    </div>
+  </section>
+  <section class="s" style="padding:60px 0">
+    <div class="r"><div class="c" style="--w:100%">
+      <div class="cards" set:html={list.map(card).join('')} />
+    </div></div>
+  </section>
+</Base>

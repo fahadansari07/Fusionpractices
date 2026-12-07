@@ -1,0 +1,314 @@
+{
+ "header_menu": [
+  {
+   "t": "Services",
+   "h": "#",
+   "c": [
+    {
+     "t": "Independent ERP Business Change Advisory",
+     "h": "https://fusionpractices.com/independent-erp-business-change-advisory/"
+    },
+    {
+     "t": "ERP Cloud Implementation",
+     "h": "https://fusionpractices.com/oracle-cloud-implementation/",
+     "c": [
+      {
+       "t": "HCM Cloud Implementation",
+       "h": "https://fusionpractices.com/oracle-hcm-cloud-implementation/"
+      }
+     ]
+    },
+    {
+     "t": "Oracle Data Hub Cloud Service",
+     "h": "https://fusionpractices.com/data-hub-azure-oracle/"
+    },
+    {
+     "t": "Managed Support Services",
+     "h": "https://fusionpractices.com/oracle-cloud-managed-support-services/"
+    },
+    {
+     "t": "Oracle EPM Cloud Transformation",
+     "h": "https://fusionpractices.com/oracle-cloud-epm-implementation/",
+     "c": [
+      {
+       "t": "Automated Reconciliation",
+       "h": "https://fusionpractices.com/automated-reconciliation/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Industry Solutions",
+   "h": "#",
+   "c": [
+    {
+     "t": "Expertise in Insurance",
+     "h": "#",
+     "c": [
+      {
+       "t": "Insurance",
+       "h": "https://fusionpractices.com/insurance-expertise/"
+      },
+      {
+       "t": "IFRS 17 Testing",
+       "h": "https://fusionpractices.com/ifrs-17-testing-application/"
+      },
+      {
+       "t": "IFRS 17 Transition",
+       "h": "https://fusionpractices.com/ifrs-17-think-beyond-csm/"
+      },
+      {
+       "t": "IR35 Regulation",
+       "h": "https://fusionpractices.com/ir35-regulation-compliance/"
+      },
+      {
+       "t": "Transition from IAS 17 to IFRS 16",
+       "h": "https://fusionpractices.com/ifrs-16/"
+      }
+     ]
+    },
+    {
+     "t": "Expertise in Education",
+     "h": "#",
+     "c": [
+      {
+       "t": "Higher Education",
+       "h": "https://fusionpractices.com/higher-education-transformation/"
+      },
+      {
+       "t": "Grants Now",
+       "h": "https://grantsnow.co.uk/"
+      }
+     ]
+    },
+    {
+     "t": "Expertise in Financial Services Sector",
+     "h": "https://fusionpractices.com/financial-services-sector-expertise/"
+    }
+   ]
+  },
+  {
+   "t": "Products and Accelerators",
+   "h": "https://fusionpractices.com/products-and-accelerators/",
+   "c": [
+    {
+     "t": "CloudDMate",
+     "h": "https://fusionpractices.com/products-and-accelerators/#cloudDmate"
+    },
+    {
+     "t": "Cloud Test Mate",
+     "h": "https://fusionpractices.com/products-and-accelerators/#cloudtestmate"
+    },
+    {
+     "t": "Cloud Report Mate",
+     "h": "https://fusionpractices.com/products-and-accelerators/#cloudreportmate"
+    },
+    {
+     "t": "Fusion IQ",
+     "h": "https://fusionpractices.com/products-and-accelerators/#fusioniq"
+    },
+    {
+     "t": "Fusion Change Intelligence",
+     "h": "https://fusionpractices.com/products-and-accelerators/#fusionchangeintelligence"
+    },
+    {
+     "t": "Fusion Align",
+     "h": "https://fusionpractices.com/products-and-accelerators/#fusionalign"
+    },
+    {
+     "t": "Fusion DayOne",
+     "h": "https://fusionpractices.com/products-and-accelerators/#fusiondayone"
+    },
+    {
+     "t": "Impact IQ",
+     "h": "https://fusionpractices.com/products-and-accelerators/#impactiq"
+    },
+    {
+     "t": "Fusion Horizon",
+     "h": "https://fusionpractices.com/products-and-accelerators/#fusionhorizon"
+    },
+    {
+     "t": "GrantsNow",
+     "h": "https://fusionpractices.com/products-and-accelerators/#grantsnow"
+    }
+   ]
+  },
+  {
+   "t": "Azure",
+   "h": "https://fusionpractices.com/azure/",
+   "c": [
+    {
+     "t": "The Need",
+     "h": "https://fusionpractices.com/azure/#the-need"
+    },
+    {
+     "t": "Why Now?",
+     "h": "https://fusionpractices.com/azure/#why-now"
+    },
+    {
+     "t": "Our Solution",
+     "h": "https://fusionpractices.com/azure/#our-solution"
+    },
+    {
+     "t": "Our Approach",
+     "h": "https://fusionpractices.com/azure/#our-approach"
+    },
+    {
+     "t": "Our Accelerators",
+     "h": "https://fusionpractices.com/azure/#our-accelerators"
+    },
+    {
+     "t": "Our Clients",
+     "h": "https://fusionpractices.com/azure/#our-clients"
+    }
+   ]
+  },
+  {
+   "t": "Insights",
+   "h": "#",
+   "c": [
+    {
+     "t": "Blogs",
+     "h": "https://fusionpractices.com/blogs/"
+    },
+    {
+     "t": "Case Studies",
+     "h": "https://fusionpractices.com/case-studies/"
+    },
+    {
+     "t": "Podcast",
+     "h": "https://fusionpractices.com/podcast/"
+    },
+    {
+     "t": "White papers",
+     "h": "https://fusionpractices.com/whitepapers/"
+    },
+    {
+     "t": "Learning Videos",
+     "h": "https://fusionpractices.com/learning-videos/"
+    },
+    {
+     "t": "FinovaAI Webinar",
+     "h": "https://fusionpractices.com/oracle-cloud-chatbot-oda-hcm-erp-webinar/"
+    }
+   ]
+  },
+  {
+   "t": "Discover FP",
+   "h": "#",
+   "c": [
+    {
+     "t": "About Us",
+     "h": "https://fusionpractices.com/about-us/"
+    },
+    {
+     "t": "Join Our Team",
+     "h": "https://fusionpractices.com/careers/"
+    },
+    {
+     "t": "Customers",
+     "h": "https://fusionpractices.com/customers/"
+    },
+    {
+     "t": "Awards",
+     "h": "https://fusionpractices.com/awards/"
+    },
+    {
+     "t": "News Room",
+     "h": "https://fusionpractices.com/news-room/"
+    }
+   ]
+  },
+  {
+   "t": "Contact",
+   "h": "https://fusionpractices.com/contact-us/"
+  }
+ ],
+ "footer_links": [
+  [
+   "Independent ERP Business Change Advisory",
+   "https://fusionpractices.com/independent-erp-business-change-advisory/"
+  ],
+  [
+   "ERP Cloud Implementation",
+   "https://fusionpractices.com/oracle-cloud-implementation/"
+  ],
+  [
+   "Oracle and Microsoft Data Hub Platform",
+   "https://fusionpractices.com/data-hub-azure-oracle/"
+  ],
+  [
+   "Managed Support Services",
+   "https://fusionpractices.com/oracle-cloud-managed-support-services/"
+  ],
+  [
+   "Oracle EPM Cloud Transformation",
+   "https://fusionpractices.com/oracle-cloud-epm/"
+  ],
+  [
+   "Automated Testing",
+   "https://fusionpractices.com/oracle-cloud-erp-automated-testing/"
+  ],
+  [
+   "Data Migration",
+   "https://fusionpractices.com/data-migration-ebs-oracle-cloud-erp/"
+  ],
+  [
+   "IFRS17 Transition",
+   "https://fusionpractices.com/ifrs-17-think-beyond-csm/"
+  ],
+  [
+   "IFRS 17 Testing",
+   "https://fusionpractices.com/ifrs-17-testing-application/"
+  ],
+  [
+   "IF35 Regulation",
+   "https://fusionpractices.com/ir35-regulation-compliance/"
+  ],
+  [
+   "Transition From IAS 17 to IFRS 16",
+   "https://fusionpractices.com/ifrs-16/"
+  ],
+  [
+   "GrantsNow",
+   "https://grantsnow.co.uk/"
+  ],
+  [
+   "About Us",
+   "https://fusionpractices.com/about-us/"
+  ],
+  [
+   "Privacy Policy",
+   "https://fusionpractices.com/privacy-policy/"
+  ],
+  [
+   "Cookie Policy",
+   "https://fusionpractices.com/cookie-policy/"
+  ],
+  [
+   "Terms of Use",
+   "https://fusionpractices.com/terms-of-website-use/"
+  ],
+  [
+   "Acceptable Use Policy",
+   "https://fusionpractices.com/acceptable-use-policy/"
+  ],
+  [
+   "LinkedIn",
+   "https://www.linkedin.com/company/11500670/admin/"
+  ],
+  [
+   "YouTube",
+   "https://www.youtube.com/@fusionpractices"
+  ],
+  [
+   "Twitter",
+   "https://twitter.com/FusionPractices"
+  ],
+  [
+   "Instagram",
+   "https://www.instagram.com/fusionpractices/"
+  ]
+ ]
+}

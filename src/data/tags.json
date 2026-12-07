@@ -1,0 +1,1501 @@
+[
+ {
+  "name": "25b",
+  "path": "/blog/tag/25b/",
+  "posts": [
+   "/blog/oracle-fusion-hcm-25b-payroll-enhancements/"
+  ]
+ },
+ {
+  "name": "26D",
+  "path": "/blog/tag/26d/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/"
+  ]
+ },
+ {
+  "name": "account reconciliation",
+  "path": "/blog/tag/account-reconciliation/",
+  "posts": [
+   "/blog/inter-company-account-reconciliations/",
+   "/blog/automate-account-reconciliation-oracle-arcs/"
+  ]
+ },
+ {
+  "name": "accounting",
+  "path": "/blog/tag/accounting/",
+  "posts": [
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/"
+  ]
+ },
+ {
+  "name": "accounts",
+  "path": "/blog/tag/accounts/",
+  "posts": [
+   "/blog/oracle-intelligent-document-recognition-idr/"
+  ]
+ },
+ {
+  "name": "agile4fusion",
+  "path": "/blog/tag/agile4fusion/",
+  "posts": [
+   "/blog/fusion-practices-implementation-approach-to-oracle-cloud-scm-procurement/"
+  ]
+ },
+ {
+  "name": "AI",
+  "path": "/blog/tag/ai/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/"
+  ]
+ },
+ {
+  "name": "alert monitoring",
+  "path": "/blog/tag/alert-monitoring/",
+  "posts": [
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "annual report financial expertise",
+  "path": "/blog/tag/annual-report-financial-expertise/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "apple",
+  "path": "/blog/tag/apple/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "apps2fusion",
+  "path": "/blog/tag/apps2fusion/",
+  "posts": [
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "Artificial intelligence",
+  "path": "/blog/tag/artificial-intelligence/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/oracle-intelligent-document-recognition-idr/"
+  ]
+ },
+ {
+  "name": "asset management",
+  "path": "/blog/tag/asset-management/",
+  "posts": [
+   "/blog/using-ormb-to-increase-automation-transparency-controls-accuracy-and-flexibility-in-asset-management-companies/"
+  ]
+ },
+ {
+  "name": "automated regression testing",
+  "path": "/blog/tag/automated-regression-testing/",
+  "posts": [
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/"
+  ]
+ },
+ {
+  "name": "automated reporting",
+  "path": "/blog/tag/automated-reporting/",
+  "posts": [
+   "/blog/oracle-financials-regulatory-reporting-banking/"
+  ]
+ },
+ {
+  "name": "automation",
+  "path": "/blog/tag/automation/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/",
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "automobile",
+  "path": "/blog/tag/automobile/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "automobile industry",
+  "path": "/blog/tag/automobile-industry/",
+  "posts": [
+   "/blog/automation-oracle-cloud-scm-procurement-solution-automobile-industry/"
+  ]
+ },
+ {
+  "name": "azure",
+  "path": "/blog/tag/azure/",
+  "posts": [
+   "/blog/archiving-oracle-ebs-data-when-moving-to-cloud/",
+   "/blog/automate-support-ticket-data-warehouse/"
+  ]
+ },
+ {
+  "name": "Azure Data Hub",
+  "path": "/blog/tag/azure-data-hub/",
+  "posts": [
+   "/blog/azure-data-factory-low-code-data-driven-platform-in-azure-cloud/"
+  ]
+ },
+ {
+  "name": "banking",
+  "path": "/blog/tag/banking/",
+  "posts": [
+   "/blog/oracle-financials-regulatory-reporting-banking/"
+  ]
+ },
+ {
+  "name": "banking sector",
+  "path": "/blog/tag/banking-sector/",
+  "posts": [
+   "/blog/oracle-financials-regulatory-reporting-banking/"
+  ]
+ },
+ {
+  "name": "BIP report",
+  "path": "/blog/tag/bip-report/",
+  "posts": [
+   "/blog/how-to-call-bip-report-in-oracle-integration-cloud/"
+  ]
+ },
+ {
+  "name": "business process",
+  "path": "/blog/tag/business-process/",
+  "posts": [
+   "/blog/oracle-fusion-cloud-procurement-improving-sourcing-efficiency/"
+  ]
+ },
+ {
+  "name": "capital asset planning",
+  "path": "/blog/tag/capital-asset-planning/",
+  "posts": [
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/"
+  ]
+ },
+ {
+  "name": "cloud",
+  "path": "/blog/tag/cloud/",
+  "posts": [
+   "/blog/oracle-intelligent-document-recognition-idr/",
+   "/blog/is-technical-debt-hindering-your-enterprise-growth/"
+  ]
+ },
+ {
+  "name": "cloud computing",
+  "path": "/blog/tag/cloud-computing/",
+  "posts": [
+   "/blog/13-reasons-to-migrate-erp-system-from-on-premises-to-cloud/"
+  ]
+ },
+ {
+  "name": "cloud migration",
+  "path": "/blog/tag/cloud-migration/",
+  "posts": [
+   "/blog/13-reasons-to-migrate-erp-system-from-on-premises-to-cloud/"
+  ]
+ },
+ {
+  "name": "cloud training",
+  "path": "/blog/tag/cloud-training/",
+  "posts": [
+   "/blog/fusion-practices-training-for-oracle-cloud-solution/"
+  ]
+ },
+ {
+  "name": "cloudtestmate",
+  "path": "/blog/tag/cloudtestmate/",
+  "posts": [
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/"
+  ]
+ },
+ {
+  "name": "clustering",
+  "path": "/blog/tag/clustering/",
+  "posts": [
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "covid 19",
+  "path": "/blog/tag/covid-19/",
+  "posts": [
+   "/blog/data-protection-during-covid-19-norms-for-disease-surveillance-and-contact-tracing/"
+  ]
+ },
+ {
+  "name": "CSM",
+  "path": "/blog/tag/csm/",
+  "posts": [
+   "/blog/the-importance-of-csm-calculation-in-the-ifrs-17/"
+  ]
+ },
+ {
+  "name": "data protection",
+  "path": "/blog/tag/data-protection/",
+  "posts": [
+   "/blog/data-protection-during-covid-19-norms-for-disease-surveillance-and-contact-tracing/"
+  ]
+ },
+ {
+  "name": "data sharing",
+  "path": "/blog/tag/data-sharing/",
+  "posts": [
+   "/blog/data-protection-during-covid-19-norms-for-disease-surveillance-and-contact-tracing/"
+  ]
+ },
+ {
+  "name": "database",
+  "path": "/blog/tag/database/",
+  "posts": [
+   "/blog/automate-support-ticket-data-warehouse/"
+  ]
+ },
+ {
+  "name": "de-risk",
+  "path": "/blog/tag/de-risk/",
+  "posts": [
+   "/blog/why-transition-to-fusion-practices-managed-support/"
+  ]
+ },
+ {
+  "name": "decision document",
+  "path": "/blog/tag/decision-document/",
+  "posts": [
+   "/blog/key-design-decisions-while-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "Delinquency",
+  "path": "/blog/tag/delinquency/",
+  "posts": [
+   "/blog/delinquency-control-management-through-oracle-revenue-management-and-billing-ormb/"
+  ]
+ },
+ {
+  "name": "design decisions",
+  "path": "/blog/tag/design-decisions/",
+  "posts": [
+   "/blog/key-design-decisions-while-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "development",
+  "path": "/blog/tag/development/",
+  "posts": [
+   "/blog/learning-culture-fusion-practices-cloud-erp/"
+  ]
+ },
+ {
+  "name": "e learning",
+  "path": "/blog/tag/e-learning/",
+  "posts": [
+   "/blog/what-is-an-e-learning-kit-what-will-the-customer-gain-from-these-kits/"
+  ]
+ },
+ {
+  "name": "ecosystem",
+  "path": "/blog/tag/ecosystem/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "employee",
+  "path": "/blog/tag/employee/",
+  "posts": [
+   "/blog/learning-culture-fusion-practices-cloud-erp/"
+  ]
+ },
+ {
+  "name": "enterprise monitoring",
+  "path": "/blog/tag/enterprise-monitoring/",
+  "posts": [
+   "/blog/monitor-oracle-erp-hcm-epm-financials/"
+  ]
+ },
+ {
+  "name": "enterprise performance management",
+  "path": "/blog/tag/enterprise-performance-management/",
+  "posts": [
+   "/blog/hyperion-to-oracle-epm-cloud/"
+  ]
+ },
+ {
+  "name": "enterprise systems",
+  "path": "/blog/tag/enterprise-systems/",
+  "posts": [
+   "/blog/uk-higher-education-sector-reflections-2026/"
+  ]
+ },
+ {
+  "name": "epm",
+  "path": "/blog/tag/epm/",
+  "posts": [
+   "/blog/hyperion-to-oracle-epm-cloud/",
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/"
+  ]
+ },
+ {
+  "name": "erp implmentation",
+  "path": "/blog/tag/erp-implmentation/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "erp mastermind",
+  "path": "/blog/tag/erp-mastermind/",
+  "posts": [
+   "/blog/oracle-erp-forum-highlight-1/"
+  ]
+ },
+ {
+  "name": "erp webinar",
+  "path": "/blog/tag/erp-webinar/",
+  "posts": [
+   "/blog/oracle-erp-forum-highlight-1/"
+  ]
+ },
+ {
+  "name": "escalation matrix",
+  "path": "/blog/tag/escalation-matrix/",
+  "posts": [
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/"
+  ]
+ },
+ {
+  "name": "ESS",
+  "path": "/blog/tag/ess/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/"
+  ]
+ },
+ {
+  "name": "finance",
+  "path": "/blog/tag/finance/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/",
+   "/blog/oracle-intelligent-document-recognition-idr/"
+  ]
+ },
+ {
+  "name": "financial",
+  "path": "/blog/tag/financial/",
+  "posts": [
+   "/blog/oracle-financials-regulatory-reporting-banking/"
+  ]
+ },
+ {
+  "name": "forum",
+  "path": "/blog/tag/forum/",
+  "posts": [
+   "/blog/oracle-erp-forum-highlight-1/"
+  ]
+ },
+ {
+  "name": "fpms",
+  "path": "/blog/tag/fpms/",
+  "posts": [
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/"
+  ]
+ },
+ {
+  "name": "fusion practices",
+  "path": "/blog/tag/fusion-practices/",
+  "posts": [
+   "/blog/why-transition-to-fusion-practices-managed-support/"
+  ]
+ },
+ {
+  "name": "fusion practices managed support",
+  "path": "/blog/tag/fusion-practices-managed-support/",
+  "posts": [
+   "/blog/monitor-oracle-erp-hcm-epm-financials/",
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/"
+  ]
+ },
+ {
+  "name": "fusion tax",
+  "path": "/blog/tag/fusion-tax/",
+  "posts": [
+   "/blog/fusion-tax-regime-to-rate-flow/"
+  ]
+ },
+ {
+  "name": "general ledger",
+  "path": "/blog/tag/general-ledger/",
+  "posts": [
+   "/blog/medium-term-planning-using-oracle-planning-and-budgeting-cloud-services-pbcs/",
+   "/blog/automate-account-reconciliation-oracle-arcs/"
+  ]
+ },
+ {
+  "name": "general ledger GL",
+  "path": "/blog/tag/general-ledger-gl/",
+  "posts": [
+   "/blog/inter-company-account-reconciliations/"
+  ]
+ },
+ {
+  "name": "governance structure",
+  "path": "/blog/tag/governance-structure/",
+  "posts": [
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/"
+  ]
+ },
+ {
+  "name": "HCM",
+  "path": "/blog/tag/hcm/",
+  "posts": [
+   "/blog/oracle-fusion-hcm-for-better-human-resources-management/"
+  ]
+ },
+ {
+  "name": "hesa",
+  "path": "/blog/tag/hesa/",
+  "posts": [
+   "/blog/automated-hesa-staff-submission-with-oracle-cloud-hcm-higher-education-uk/"
+  ]
+ },
+ {
+  "name": "higher education",
+  "path": "/blog/tag/higher-education/",
+  "posts": [
+   "/blog/uk-higher-education-sector-reflections-2026/",
+   "/blog/automated-hesa-staff-submission-with-oracle-cloud-hcm-higher-education-uk/"
+  ]
+ },
+ {
+  "name": "HR",
+  "path": "/blog/tag/hr/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/"
+  ]
+ },
+ {
+  "name": "human capital management",
+  "path": "/blog/tag/human-capital-management/",
+  "posts": [
+   "/blog/oracle-fusion-hcm-25b-payroll-enhancements/",
+   "/blog/oracle-hcm-cloud-journeys-how-it-is-benefiting-employees-and-employers/"
+  ]
+ },
+ {
+  "name": "Human Resources",
+  "path": "/blog/tag/human-resources/",
+  "posts": [
+   "/blog/oracle-fusion-hcm-for-better-human-resources-management/"
+  ]
+ },
+ {
+  "name": "implementation",
+  "path": "/blog/tag/implementation/",
+  "posts": [
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/"
+  ]
+ },
+ {
+  "name": "incident management",
+  "path": "/blog/tag/incident-management/",
+  "posts": [
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "incident model",
+  "path": "/blog/tag/incident-model/",
+  "posts": [
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "incident portal",
+  "path": "/blog/tag/incident-portal/",
+  "posts": [
+   "/blog/automate-support-ticket-data-warehouse/"
+  ]
+ },
+ {
+  "name": "Insurance",
+  "path": "/blog/tag/insurance/",
+  "posts": [
+   "/blog/the-importance-of-csm-calculation-in-the-ifrs-17/"
+  ]
+ },
+ {
+  "name": "inventory management",
+  "path": "/blog/tag/inventory-management/",
+  "posts": [
+   "/blog/automation-oracle-cloud-scm-procurement-solution-automobile-industry/"
+  ]
+ },
+ {
+  "name": "it debt",
+  "path": "/blog/tag/it-debt/",
+  "posts": [
+   "/blog/is-technical-debt-hindering-your-enterprise-growth/"
+  ]
+ },
+ {
+  "name": "ITIL",
+  "path": "/blog/tag/itil/",
+  "posts": [
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/"
+  ]
+ },
+ {
+  "name": "Journal Entries",
+  "path": "/blog/tag/journal-entries/",
+  "posts": [
+   "/blog/how-to-configure-sub-ledger-accounting-for-journal-description-changes/"
+  ]
+ },
+ {
+  "name": "knowledge management",
+  "path": "/blog/tag/knowledge-management/",
+  "posts": [
+   "/blog/importance-of-knowledge-management-in-managed-support-services/"
+  ]
+ },
+ {
+  "name": "knowledge repository",
+  "path": "/blog/tag/knowledge-repository/",
+  "posts": [
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/",
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "knowledge transfer",
+  "path": "/blog/tag/knowledge-transfer/",
+  "posts": [
+   "/blog/why-transition-to-fusion-practices-managed-support/"
+  ]
+ },
+ {
+  "name": "learning",
+  "path": "/blog/tag/learning/",
+  "posts": [
+   "/blog/learning-culture-fusion-practices-cloud-erp/"
+  ]
+ },
+ {
+  "name": "Low Code Development",
+  "path": "/blog/tag/low-code-development/",
+  "posts": [
+   "/blog/azure-data-factory-low-code-data-driven-platform-in-azure-cloud/"
+  ]
+ },
+ {
+  "name": "machine learning",
+  "path": "/blog/tag/machine-learning/",
+  "posts": [
+   "/blog/oracle-intelligent-document-recognition-idr/"
+  ]
+ },
+ {
+  "name": "managed service agreement",
+  "path": "/blog/tag/managed-service-agreement/",
+  "posts": [
+   "/blog/benefits-of-having-a-robust-oracle-saas-managed-service-agreement/"
+  ]
+ },
+ {
+  "name": "managed support services",
+  "path": "/blog/tag/managed-support-services/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/",
+   "/blog/oracle-erp-forum-highlight-1/",
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-cloud-planning-for-global-erp-rollout/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/13-reasons-to-migrate-erp-system-from-on-premises-to-cloud/",
+   "/blog/key-considerations-when-deploying-global-erp-template-solution-for-roll-out/",
+   "/blog/benefits-of-having-a-robust-oracle-saas-managed-service-agreement/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/six-major-reasons-for-an-erp-implementation-failure/",
+   "/blog/importance-of-knowledge-management-in-managed-support-services/",
+   "/blog/why-transition-to-fusion-practices-managed-support/",
+   "/blog/fusion-practices-testing-strategy/",
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/",
+   "/blog/fusion-practices-support-model-our-structure-and-how-we-ensure-quality/",
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/",
+   "/blog/knowledge-database-oracle-cloud-saas-support/",
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/fusion-practices-ormb-banking/"
+  ]
+ },
+ {
+  "name": "microsoft azure",
+  "path": "/blog/tag/microsoft-azure/",
+  "posts": [
+   "/blog/automate-support-ticket-data-warehouse/"
+  ]
+ },
+ {
+  "name": "Microsoft Azure Data Factory",
+  "path": "/blog/tag/microsoft-azure-data-factory/",
+  "posts": [
+   "/blog/archiving-oracle-ebs-data-when-moving-to-cloud/",
+   "/blog/azure-data-factory-low-code-data-driven-platform-in-azure-cloud/"
+  ]
+ },
+ {
+  "name": "microsoft power platform",
+  "path": "/blog/tag/microsoft-power-platform/",
+  "posts": [
+   "/blog/chips-microsoft-power-apps-error-message/"
+  ]
+ },
+ {
+  "name": "Mitigating risks",
+  "path": "/blog/tag/mitigating-risks/",
+  "posts": [
+   "/blog/mitigating-risks-during-oracle-cloud-erp-implementation/"
+  ]
+ },
+ {
+  "name": "mothersonsumi",
+  "path": "/blog/tag/mothersonsumi/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "mss",
+  "path": "/blog/tag/mss/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/benefits-of-having-a-robust-oracle-saas-managed-service-agreement/",
+   "/blog/six-major-reasons-for-an-erp-implementation-failure/",
+   "/blog/importance-of-knowledge-management-in-managed-support-services/",
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/",
+   "/blog/knowledge-database-oracle-cloud-saas-support/",
+   "/blog/oracle-erp-cloud-managed-support-services/"
+  ]
+ },
+ {
+  "name": "Narrative Reporting",
+  "path": "/blog/tag/narrative-reporting/",
+  "posts": [
+   "/blog/oracle-erp-cloud-managed-support-services/"
+  ]
+ },
+ {
+  "name": "NR",
+  "path": "/blog/tag/nr/",
+  "posts": [
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/oracle-cloud-epm-narrative-reporting/"
+  ]
+ },
+ {
+  "name": "ODA",
+  "path": "/blog/tag/oda/",
+  "posts": [
+   "/blog/how-oracle-digital-assistant-can-enhance-the-work-experience-of-your-employees/"
+  ]
+ },
+ {
+  "name": "OIC",
+  "path": "/blog/tag/oic/",
+  "posts": [
+   "/blog/introduction-to-oracle-integration-cloud-oic/"
+  ]
+ },
+ {
+  "name": "on-premise",
+  "path": "/blog/tag/on-premise/",
+  "posts": [
+   "/blog/monitor-oracle-erp-hcm-epm-financials/"
+  ]
+ },
+ {
+  "name": "on-premise systems",
+  "path": "/blog/tag/on-premise-systems/",
+  "posts": [
+   "/blog/13-reasons-to-migrate-erp-system-from-on-premises-to-cloud/"
+  ]
+ },
+ {
+  "name": "opm",
+  "path": "/blog/tag/opm/",
+  "posts": [
+   "/blog/an-introduction-to-oracle-property-manager-opm/"
+  ]
+ },
+ {
+  "name": "oracle",
+  "path": "/blog/tag/oracle/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/",
+   "/blog/change-management-in-oracle-erp-cloud-implementation/",
+   "/blog/uk-higher-education-challenges-oracle-erp-hcm-financials/",
+   "/blog/oracle-cloud-planning-for-global-erp-rollout/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/key-considerations-when-deploying-global-erp-template-solution-for-roll-out/",
+   "/blog/accounts-payable-invoicing-process-for-payments/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/six-major-reasons-for-an-erp-implementation-failure/",
+   "/blog/archiving-oracle-ebs-data-when-moving-to-cloud/",
+   "/blog/debt-management-and-recovery-using-oracle-cloud-receivables/",
+   "/blog/oracle-financials-regulatory-reporting-banking/",
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/annual-report-oracle-erp-cloud-financials/",
+   "/blog/oracle-fusion-hcm-for-better-human-resources-management/",
+   "/blog/is-technical-debt-hindering-your-enterprise-growth/"
+  ]
+ },
+ {
+  "name": "oracle arcs",
+  "path": "/blog/tag/oracle-arcs/",
+  "posts": [
+   "/blog/automate-account-reconciliation-oracle-arcs/"
+  ]
+ },
+ {
+  "name": "Oracle beats Workday",
+  "path": "/blog/tag/oracle-beats-workday/",
+  "posts": [
+   "/blog/workday-hcm-vs-oracle-hcm-a-comparison-of-technical-capabilities/"
+  ]
+ },
+ {
+  "name": "oracle cloud",
+  "path": "/blog/tag/oracle-cloud/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/",
+   "/blog/ifrs-18-and-oracle-fusion-erp-impact-on-financial-services/",
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/oracle-hcm-cloud-journeys-how-it-is-benefiting-employees-and-employers/",
+   "/blog/oracle-erp-forum-highlight-1/",
+   "/blog/hyperion-to-oracle-epm-cloud-roadmap/",
+   "/blog/hyperion-to-oracle-epm-cloud/",
+   "/blog/erp-end-user-training/",
+   "/blog/oracle-erp-hcm-sessions/",
+   "/blog/change-management-in-oracle-erp-cloud-implementation/",
+   "/blog/uk-higher-education-challenges-oracle-erp-hcm-financials/",
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-cloud-planning-for-global-erp-rollout/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/13-reasons-to-migrate-erp-system-from-on-premises-to-cloud/",
+   "/blog/automated-hesa-staff-submission-with-oracle-cloud-hcm-higher-education-uk/",
+   "/blog/key-considerations-when-deploying-global-erp-template-solution-for-roll-out/",
+   "/blog/accounts-payable-invoicing-process-for-payments/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/six-major-reasons-for-an-erp-implementation-failure/",
+   "/blog/oracle-fusion-cloud-procurement-improving-sourcing-efficiency/",
+   "/blog/archiving-oracle-ebs-data-when-moving-to-cloud/",
+   "/blog/debt-management-and-recovery-using-oracle-cloud-receivables/",
+   "/blog/automating-your-procure-to-pay-processes-using-oracle-cloud-erp/",
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/",
+   "/blog/medium-term-planning-using-oracle-planning-and-budgeting-cloud-services-pbcs/",
+   "/blog/how-to-overcome-bip-report-payload-limitation-for-data-larger-than-10-mb/",
+   "/blog/monitor-oracle-erp-hcm-epm-financials/",
+   "/blog/fusion-practices-testing-strategy/",
+   "/blog/fusion-practices-training-for-oracle-cloud-solution/",
+   "/blog/approach-to-workshops-oracle-cloud-scm-procurement-implementation/",
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/",
+   "/blog/fusion-practices-implementation-approach-to-oracle-cloud-scm-procurement/",
+   "/blog/why-fusion-practices-is-your-ideal-oracle-scm-cloud-implementation-partner/",
+   "/blog/key-design-decisions-while-implementing-oracle-cloud-erp/",
+   "/blog/entry-exit-criteria-oracle-erp-implementation/",
+   "/blog/oracle-hcm-rest-api-audit-reports/",
+   "/blog/automation-oracle-cloud-scm-procurement-solution-automobile-industry/",
+   "/blog/mitigating-risks-during-oracle-cloud-erp-implementation/",
+   "/blog/fusion-practices-support-model-our-structure-and-how-we-ensure-quality/",
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/",
+   "/blog/knowledge-database-oracle-cloud-saas-support/",
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/oracle-intelligent-document-recognition-idr/",
+   "/blog/fusion-practices-ormb-banking/",
+   "/blog/oracle-fusion-hcm-for-better-human-resources-management/",
+   "/blog/is-technical-debt-hindering-your-enterprise-growth/"
+  ]
+ },
+ {
+  "name": "Oracle Cloud EPM",
+  "path": "/blog/tag/oracle-cloud-epm/",
+  "posts": [
+   "/blog/oracle-cloud-epm-narrative-reporting/"
+  ]
+ },
+ {
+  "name": "oracle cloud erp",
+  "path": "/blog/tag/oracle-cloud-erp/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/",
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/oracle-hcm-cloud-journeys-how-it-is-benefiting-employees-and-employers/",
+   "/blog/oracle-erp-forum-highlight-1/",
+   "/blog/hyperion-to-oracle-epm-cloud-roadmap/",
+   "/blog/hyperion-to-oracle-epm-cloud/",
+   "/blog/erp-end-user-training/",
+   "/blog/oracle-erp-hcm-sessions/",
+   "/blog/change-management-in-oracle-erp-cloud-implementation/",
+   "/blog/uk-higher-education-challenges-oracle-erp-hcm-financials/",
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-cloud-planning-for-global-erp-rollout/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/automated-hesa-staff-submission-with-oracle-cloud-hcm-higher-education-uk/",
+   "/blog/key-considerations-when-deploying-global-erp-template-solution-for-roll-out/",
+   "/blog/accounts-payable-invoicing-process-for-payments/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/six-major-reasons-for-an-erp-implementation-failure/",
+   "/blog/archiving-oracle-ebs-data-when-moving-to-cloud/",
+   "/blog/debt-management-and-recovery-using-oracle-cloud-receivables/",
+   "/blog/automating-your-procure-to-pay-processes-using-oracle-cloud-erp/",
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/",
+   "/blog/how-to-overcome-bip-report-payload-limitation-for-data-larger-than-10-mb/",
+   "/blog/monitor-oracle-erp-hcm-epm-financials/",
+   "/blog/fusion-practices-testing-strategy/",
+   "/blog/fusion-practices-training-for-oracle-cloud-solution/",
+   "/blog/approach-to-workshops-oracle-cloud-scm-procurement-implementation/",
+   "/blog/fusion-practices-implementation-approach-to-oracle-cloud-scm-procurement/",
+   "/blog/why-fusion-practices-is-your-ideal-oracle-scm-cloud-implementation-partner/",
+   "/blog/key-design-decisions-while-implementing-oracle-cloud-erp/",
+   "/blog/entry-exit-criteria-oracle-erp-implementation/",
+   "/blog/oracle-hcm-rest-api-audit-reports/",
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/",
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "Oracle Cloud General Ledger",
+  "path": "/blog/tag/oracle-cloud-general-ledger/",
+  "posts": [
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/how-to-configure-sub-ledger-accounting-for-journal-description-changes/"
+  ]
+ },
+ {
+  "name": "Oracle Cloud GL",
+  "path": "/blog/tag/oracle-cloud-gl/",
+  "posts": [
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/how-to-configure-sub-ledger-accounting-for-journal-description-changes/"
+  ]
+ },
+ {
+  "name": "Oracle cloud scm",
+  "path": "/blog/tag/oracle-cloud-scm/",
+  "posts": [
+   "/blog/fusion-practices-implementation-approach-to-oracle-cloud-scm-procurement/"
+  ]
+ },
+ {
+  "name": "oracle cloud solution",
+  "path": "/blog/tag/oracle-cloud-solution/",
+  "posts": [
+   "/blog/fusion-practices-training-for-oracle-cloud-solution/"
+  ]
+ },
+ {
+  "name": "Oracle Digital Assistant",
+  "path": "/blog/tag/oracle-digital-assistant/",
+  "posts": [
+   "/blog/how-oracle-digital-assistant-can-enhance-the-work-experience-of-your-employees/"
+  ]
+ },
+ {
+  "name": "Oracle EBS",
+  "path": "/blog/tag/oracle-ebs/",
+  "posts": [
+   "/blog/archiving-oracle-ebs-data-when-moving-to-cloud/"
+  ]
+ },
+ {
+  "name": "oracle epm",
+  "path": "/blog/tag/oracle-epm/",
+  "posts": [
+   "/blog/medium-term-planning-using-oracle-planning-and-budgeting-cloud-services-pbcs/",
+   "/blog/inter-company-account-reconciliations/",
+   "/blog/automate-account-reconciliation-oracle-arcs/"
+  ]
+ },
+ {
+  "name": "oracle epm cloud",
+  "path": "/blog/tag/oracle-epm-cloud/",
+  "posts": [
+   "/blog/hyperion-to-oracle-epm-cloud-roadmap/",
+   "/blog/hyperion-to-oracle-epm-cloud/",
+   "/blog/medium-term-planning-using-oracle-planning-and-budgeting-cloud-services-pbcs/"
+  ]
+ },
+ {
+  "name": "oracle erp",
+  "path": "/blog/tag/oracle-erp/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/hyperion-to-oracle-epm-cloud/",
+   "/blog/erp-end-user-training/",
+   "/blog/uk-higher-education-challenges-oracle-erp-hcm-financials/",
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-cloud-planning-for-global-erp-rollout/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/13-reasons-to-migrate-erp-system-from-on-premises-to-cloud/",
+   "/blog/automated-hesa-staff-submission-with-oracle-cloud-hcm-higher-education-uk/",
+   "/blog/key-considerations-when-deploying-global-erp-template-solution-for-roll-out/",
+   "/blog/accounts-payable-invoicing-process-for-payments/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/six-major-reasons-for-an-erp-implementation-failure/",
+   "/blog/archiving-oracle-ebs-data-when-moving-to-cloud/",
+   "/blog/debt-management-and-recovery-using-oracle-cloud-receivables/",
+   "/blog/automating-your-procure-to-pay-processes-using-oracle-cloud-erp/",
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/",
+   "/blog/medium-term-planning-using-oracle-planning-and-budgeting-cloud-services-pbcs/",
+   "/blog/fusion-practices-training-for-oracle-cloud-solution/",
+   "/blog/approach-to-workshops-oracle-cloud-scm-procurement-implementation/",
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/",
+   "/blog/why-fusion-practices-is-your-ideal-oracle-scm-cloud-implementation-partner/",
+   "/blog/entry-exit-criteria-oracle-erp-implementation/",
+   "/blog/fusion-practices-support-model-our-structure-and-how-we-ensure-quality/",
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "oracle erp cloud",
+  "path": "/blog/tag/oracle-erp-cloud/",
+  "posts": [
+   "/blog/oracle-fusion-hcm-25b-payroll-enhancements/",
+   "/blog/13-reasons-to-migrate-erp-system-from-on-premises-to-cloud/",
+   "/blog/mitigating-risks-during-oracle-cloud-erp-implementation/",
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "oracle erp forum",
+  "path": "/blog/tag/oracle-erp-forum/",
+  "posts": [
+   "/blog/oracle-erp-forum-highlight-1/"
+  ]
+ },
+ {
+  "name": "oracle financial",
+  "path": "/blog/tag/oracle-financial/",
+  "posts": [
+   "/blog/annual-report-oracle-erp-cloud-financials/"
+  ]
+ },
+ {
+  "name": "oracle financial services",
+  "path": "/blog/tag/oracle-financial-services/",
+  "posts": [
+   "/blog/oracle-financials-regulatory-reporting-banking/",
+   "/blog/oracle-erp-cloud-managed-support-services/"
+  ]
+ },
+ {
+  "name": "oracle financials",
+  "path": "/blog/tag/oracle-financials/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/",
+   "/blog/ifrs-18-and-oracle-fusion-erp-impact-on-financial-services/",
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/oracle-erp-forum-highlight-1/",
+   "/blog/hyperion-to-oracle-epm-cloud-roadmap/",
+   "/blog/hyperion-to-oracle-epm-cloud/",
+   "/blog/erp-end-user-training/",
+   "/blog/uk-higher-education-challenges-oracle-erp-hcm-financials/",
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-cloud-planning-for-global-erp-rollout/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/key-considerations-when-deploying-global-erp-template-solution-for-roll-out/",
+   "/blog/accounts-payable-invoicing-process-for-payments/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/why-transition-to-fusion-practices-managed-support/",
+   "/blog/debt-management-and-recovery-using-oracle-cloud-receivables/",
+   "/blog/automating-your-procure-to-pay-processes-using-oracle-cloud-erp/",
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/",
+   "/blog/medium-term-planning-using-oracle-planning-and-budgeting-cloud-services-pbcs/",
+   "/blog/inter-company-account-reconciliations/",
+   "/blog/fusion-practices-testing-strategy/",
+   "/blog/fusion-practices-training-for-oracle-cloud-solution/",
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/",
+   "/blog/oracle-financials-regulatory-reporting-banking/",
+   "/blog/fusion-practices-support-model-our-structure-and-how-we-ensure-quality/",
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/",
+   "/blog/oracle-erp-cloud-managed-support-services/"
+  ]
+ },
+ {
+  "name": "oracle fusion",
+  "path": "/blog/tag/oracle-fusion/",
+  "posts": [
+   "/blog/ifrs-18-and-oracle-fusion-erp-impact-on-financial-services/",
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/"
+  ]
+ },
+ {
+  "name": "Oracle Fusion Procurement Cloud",
+  "path": "/blog/tag/oracle-fusion-procurement-cloud/",
+  "posts": [
+   "/blog/oracle-fusion-cloud-procurement-improving-sourcing-efficiency/",
+   "/blog/oracle-erp-cloud-managed-support-services/"
+  ]
+ },
+ {
+  "name": "Oracle Fusion Tax",
+  "path": "/blog/tag/oracle-fusion-tax/",
+  "posts": [
+   "/blog/oracle-fusion-tax-centralised-solution-for-global-tax-needs/"
+  ]
+ },
+ {
+  "name": "oracle hcm",
+  "path": "/blog/tag/oracle-hcm/",
+  "posts": [
+   "/blog/26d-core-hr-release-highlights/",
+   "/blog/oracle-fusion-hcm-25b-payroll-enhancements/",
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/",
+   "/blog/oracle-hcm-cloud-journeys-how-it-is-benefiting-employees-and-employers/",
+   "/blog/why-transition-to-fusion-practices-managed-support/",
+   "/blog/monitor-oracle-erp-hcm-epm-financials/",
+   "/blog/oracle-hcm-rest-api-audit-reports/"
+  ]
+ },
+ {
+  "name": "oracle hcm cloud",
+  "path": "/blog/tag/oracle-hcm-cloud/",
+  "posts": [
+   "/blog/oracle-fusion-hcm-25b-payroll-enhancements/",
+   "/blog/automated-hesa-staff-submission-with-oracle-cloud-hcm-higher-education-uk/"
+  ]
+ },
+ {
+  "name": "oracle hcm epm",
+  "path": "/blog/tag/oracle-hcm-epm/",
+  "posts": [
+   "/blog/fusion-practices-support-model-our-structure-and-how-we-ensure-quality/"
+  ]
+ },
+ {
+  "name": "oracle IDR",
+  "path": "/blog/tag/oracle-idr/",
+  "posts": [
+   "/blog/oracle-intelligent-document-recognition-idr/"
+  ]
+ },
+ {
+  "name": "Oracle Integration Cloud",
+  "path": "/blog/tag/oracle-integration-cloud/",
+  "posts": [
+   "/blog/how-to-call-bip-report-in-oracle-integration-cloud/",
+   "/blog/introduction-to-oracle-integration-cloud-oic/"
+  ]
+ },
+ {
+  "name": "Oracle intelligent document recognition",
+  "path": "/blog/tag/oracle-intelligent-document-recognition/",
+  "posts": [
+   "/blog/oracle-intelligent-document-recognition-idr/"
+  ]
+ },
+ {
+  "name": "Oracle Payroll",
+  "path": "/blog/tag/oracle-payroll/",
+  "posts": [
+   "/blog/payroll-reversal-process-in-oracle-hcm-cloud/"
+  ]
+ },
+ {
+  "name": "oracle pbcs",
+  "path": "/blog/tag/oracle-pbcs/",
+  "posts": [
+   "/blog/planning-and-accounting-capital-expenditure-using-oracle-cloud-erp-and-epm/"
+  ]
+ },
+ {
+  "name": "Oracle planning and budgeting cloud",
+  "path": "/blog/tag/oracle-planning-and-budgeting-cloud/",
+  "posts": [
+   "/blog/medium-term-planning-using-oracle-planning-and-budgeting-cloud-services-pbcs/"
+  ]
+ },
+ {
+  "name": "Oracle Procurement Cloud",
+  "path": "/blog/tag/oracle-procurement-cloud/",
+  "posts": [
+   "/blog/oracle-erp-cloud-managed-support-services/",
+   "/blog/expedite-internal-material-transfer-flow-using-purchase-requisition/"
+  ]
+ },
+ {
+  "name": "oracle property manager",
+  "path": "/blog/tag/oracle-property-manager/",
+  "posts": [
+   "/blog/an-introduction-to-oracle-property-manager-opm/"
+  ]
+ },
+ {
+  "name": "oracle redwood",
+  "path": "/blog/tag/oracle-redwood/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/"
+  ]
+ },
+ {
+  "name": "Oracle SCM",
+  "path": "/blog/tag/oracle-scm/",
+  "posts": [
+   "/blog/erp-end-user-training/",
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-cloud-planning-for-global-erp-rollout/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/key-considerations-when-deploying-global-erp-template-solution-for-roll-out/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/fusion-practices-testing-strategy/",
+   "/blog/why-fusion-practices-is-your-ideal-oracle-scm-cloud-implementation-partner/",
+   "/blog/automation-oracle-cloud-scm-procurement-solution-automobile-industry/",
+   "/blog/expedite-internal-material-transfer-flow-using-purchase-requisition/"
+  ]
+ },
+ {
+  "name": "oracle trainings",
+  "path": "/blog/tag/oracle-trainings/",
+  "posts": [
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "Oracle unified methodology",
+  "path": "/blog/tag/oracle-unified-methodology/",
+  "posts": [
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "Oracle vs Workday",
+  "path": "/blog/tag/oracle-vs-workday/",
+  "posts": [
+   "/blog/workday-hcm-vs-oracle-hcm-a-comparison-of-technical-capabilities/"
+  ]
+ },
+ {
+  "name": "ORMB",
+  "path": "/blog/tag/ormb/",
+  "posts": [
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/oracle-erp-cloud-future-of-erp-cloud-the-next-decade/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/fusion-practices-ormb-banking/",
+   "/blog/delinquency-control-management-through-oracle-revenue-management-and-billing-ormb/",
+   "/blog/how-does-oracle-revenue-management-and-billing-ormb-help-organisations-improve-efficiency/",
+   "/blog/oracle-revenue-management-and-billing-ormb/"
+  ]
+ },
+ {
+  "name": "PaaS Database",
+  "path": "/blog/tag/paas-database/",
+  "posts": [
+   "/blog/oracle-hcm-rest-api-audit-reports/"
+  ]
+ },
+ {
+  "name": "power apps",
+  "path": "/blog/tag/power-apps/",
+  "posts": [
+   "/blog/chips-microsoft-power-apps-error-message/"
+  ]
+ },
+ {
+  "name": "Power BI",
+  "path": "/blog/tag/power-bi/",
+  "posts": [
+   "/blog/automate-support-ticket-data-warehouse/"
+  ]
+ },
+ {
+  "name": "problem management",
+  "path": "/blog/tag/problem-management/",
+  "posts": [
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "procurement solution",
+  "path": "/blog/tag/procurement-solution/",
+  "posts": [
+   "/blog/automation-oracle-cloud-scm-procurement-solution-automobile-industry/"
+  ]
+ },
+ {
+  "name": "project management",
+  "path": "/blog/tag/project-management/",
+  "posts": [
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/"
+  ]
+ },
+ {
+  "name": "quarterly patch testing",
+  "path": "/blog/tag/quarterly-patch-testing/",
+  "posts": [
+   "/blog/testing-as-a-service-oracle-cloud-hcm-financials-epm/"
+  ]
+ },
+ {
+  "name": "redwood",
+  "path": "/blog/tag/redwood/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/"
+  ]
+ },
+ {
+  "name": "regulatory reporting",
+  "path": "/blog/tag/regulatory-reporting/",
+  "posts": [
+   "/blog/oracle-financials-regulatory-reporting-banking/"
+  ]
+ },
+ {
+  "name": "repeat incidents",
+  "path": "/blog/tag/repeat-incidents/",
+  "posts": [
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "reporting",
+  "path": "/blog/tag/reporting/",
+  "posts": [
+   "/blog/monitor-oracle-erp-hcm-epm-financials/",
+   "/blog/oracle-financials-regulatory-reporting-banking/",
+   "/blog/oracle-hcm-rest-api-audit-reports/"
+  ]
+ },
+ {
+  "name": "REST API",
+  "path": "/blog/tag/rest-api/",
+  "posts": [
+   "/blog/oracle-hcm-rest-api-audit-reports/"
+  ]
+ },
+ {
+  "name": "risk management",
+  "path": "/blog/tag/risk-management/",
+  "posts": [
+   "/blog/mitigating-risks-during-oracle-cloud-erp-implementation/"
+  ]
+ },
+ {
+  "name": "robust governance",
+  "path": "/blog/tag/robust-governance/",
+  "posts": [
+   "/blog/why-transition-to-fusion-practices-managed-support/"
+  ]
+ },
+ {
+  "name": "root cause analysis",
+  "path": "/blog/tag/root-cause-analysis/",
+  "posts": [
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/"
+  ]
+ },
+ {
+  "name": "SaaS",
+  "path": "/blog/tag/saas/",
+  "posts": [
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "service level agreement",
+  "path": "/blog/tag/service-level-agreement/",
+  "posts": [
+   "/blog/optimizing-incident-management-process-in-implementing-oracle-cloud-erp/"
+  ]
+ },
+ {
+  "name": "service monitoring",
+  "path": "/blog/tag/service-monitoring/",
+  "posts": [
+   "/blog/monitor-oracle-erp-hcm-epm-financials/"
+  ]
+ },
+ {
+  "name": "SLA",
+  "path": "/blog/tag/sla/",
+  "posts": [
+   "/blog/implementation-best-practices-oracle-cloud-erp-sap-workday/",
+   "/blog/six-important-factors-for-choosing-an-oracle-cloud-erp-managed-service-partner-for-your-business/",
+   "/blog/benefits-of-having-a-robust-oracle-saas-managed-service-agreement/",
+   "/blog/role-of-business-users-consultant-in-a-successful-erp-implementation/",
+   "/blog/oracle-cloud-erp-managed-support-governance-structure/",
+   "/blog/how-to-configure-sub-ledger-accounting-for-journal-description-changes/"
+  ]
+ },
+ {
+  "name": "SME",
+  "path": "/blog/tag/sme/",
+  "posts": [
+   "/blog/why-transition-to-fusion-practices-managed-support/"
+  ]
+ },
+ {
+  "name": "software",
+  "path": "/blog/tag/software/",
+  "posts": [
+   "/blog/knowledge-database-oracle-cloud-saas-support/"
+  ]
+ },
+ {
+  "name": "stock developer",
+  "path": "/blog/tag/stock-developer/",
+  "posts": [
+   "/blog/chips-microsoft-power-apps-error-message/"
+  ]
+ },
+ {
+  "name": "Supply Chain",
+  "path": "/blog/tag/supply-chain/",
+  "posts": [
+   "/blog/oracle-fusion-cloud-procurement-improving-sourcing-efficiency/"
+  ]
+ },
+ {
+  "name": "supply chain management",
+  "path": "/blog/tag/supply-chain-management/",
+  "posts": [
+   "/blog/approach-to-workshops-oracle-cloud-scm-procurement-implementation/",
+   "/blog/fusion-practices-implementation-approach-to-oracle-cloud-scm-procurement/"
+  ]
+ },
+ {
+  "name": "support model",
+  "path": "/blog/tag/support-model/",
+  "posts": [
+   "/blog/fusion-practices-support-model-our-structure-and-how-we-ensure-quality/"
+  ]
+ },
+ {
+  "name": "support ticket",
+  "path": "/blog/tag/support-ticket/",
+  "posts": [
+   "/blog/automate-support-ticket-data-warehouse/"
+  ]
+ },
+ {
+  "name": "system monitoring",
+  "path": "/blog/tag/system-monitoring/",
+  "posts": [
+   "/blog/monitor-oracle-erp-hcm-epm-financials/"
+  ]
+ },
+ {
+  "name": "tax",
+  "path": "/blog/tag/tax/",
+  "posts": [
+   "/blog/oracle-intelligent-document-recognition-idr/"
+  ]
+ },
+ {
+  "name": "Taxation",
+  "path": "/blog/tag/taxation/",
+  "posts": [
+   "/blog/oracle-fusion-tax-centralised-solution-for-global-tax-needs/"
+  ]
+ },
+ {
+  "name": "technical debt",
+  "path": "/blog/tag/technical-debt/",
+  "posts": [
+   "/blog/is-technical-debt-hindering-your-enterprise-growth/"
+  ]
+ },
+ {
+  "name": "testing strategy",
+  "path": "/blog/tag/testing-strategy/",
+  "posts": [
+   "/blog/fusion-practices-testing-strategy/"
+  ]
+ },
+ {
+  "name": "uk universities",
+  "path": "/blog/tag/uk-universities/",
+  "posts": [
+   "/blog/uk-higher-education-sector-reflections-2026/"
+  ]
+ },
+ {
+  "name": "universities",
+  "path": "/blog/tag/universities/",
+  "posts": [
+   "/blog/uk-higher-education-sector-reflections-2026/"
+  ]
+ },
+ {
+  "name": "upgrade",
+  "path": "/blog/tag/upgrade/",
+  "posts": [
+   "/blog/oracle-fusion-hcm-25b-payroll-enhancements/"
+  ]
+ },
+ {
+  "name": "user experience",
+  "path": "/blog/tag/user-experience/",
+  "posts": [
+   "/blog/redwood-oracle-cloud-hcm-financials-impact-roadmap/"
+  ]
+ },
+ {
+  "name": "vue.js",
+  "path": "/blog/tag/vue-js/",
+  "posts": [
+   "/blog/chips-microsoft-power-apps-error-message/"
+  ]
+ },
+ {
+  "name": "vuetify",
+  "path": "/blog/tag/vuetify/",
+  "posts": [
+   "/blog/chips-microsoft-power-apps-error-message/"
+  ]
+ },
+ {
+  "name": "War of HCM SAAS",
+  "path": "/blog/tag/war-of-hcm-saas/",
+  "posts": [
+   "/blog/workday-hcm-vs-oracle-hcm-a-comparison-of-technical-capabilities/"
+  ]
+ },
+ {
+  "name": "Workday and Oracle who is the best",
+  "path": "/blog/tag/workday-and-oracle-who-is-the-best/",
+  "posts": [
+   "/blog/workday-hcm-vs-oracle-hcm-a-comparison-of-technical-capabilities/"
+  ]
+ },
+ {
+  "name": "Workday beats Oracle",
+  "path": "/blog/tag/workday-beats-oracle/",
+  "posts": [
+   "/blog/workday-hcm-vs-oracle-hcm-a-comparison-of-technical-capabilities/"
+  ]
+ },
+ {
+  "name": "Workday vs Oracle",
+  "path": "/blog/tag/workday-vs-oracle/",
+  "posts": [
+   "/blog/workday-hcm-vs-oracle-hcm-a-comparison-of-technical-capabilities/"
+  ]
+ }
+]

@@ -1,0 +1,12 @@
+from,to,status
+/contact,/contact-us/,301
+/contact/,/contact-us/,301
+/oracle-cloud-epm/,/oracle-cloud-epm-implementation/,301
+/blog/,/blogs/,301
+/pre-awards/,https://grantsnow.co.uk/,301
+/sitemap_index.xml,/sitemap-index.xml,301
+/post-sitemap.xml,/sitemap-index.xml,301
+/page-sitemap.xml,/sitemap-index.xml,301
+/category-sitemap.xml,/sitemap-index.xml,301
+/post_tag-sitemap.xml,/sitemap-index.xml,301
+/feed/,/feed/index.xml,200

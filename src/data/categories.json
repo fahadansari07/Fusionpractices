@@ -1,0 +1,146 @@
+[
+ {
+  "name": "ARCS",
+  "path": "/blog/category/blogs/arcs-blogs/",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Articles",
+  "path": "/blog/category/articles/",
+  "description": "",
+  "count": 0
+ },
+ {
+  "name": "Artificial Intelligence",
+  "path": "/blog/category/blogs/artificial-intelligence/",
+  "description": "",
+  "count": 0
+ },
+ {
+  "name": "Blogs",
+  "path": "/blog/category/blogs/",
+  "description": "",
+  "count": 79
+ },
+ {
+  "name": "Cloud Transformation",
+  "path": "/blog/category/blogs/cloud-transformation/",
+  "description": "",
+  "count": 14
+ },
+ {
+  "name": "ERP &amp; EPM Transformation",
+  "path": "/blog/category/blogs/erp-epm-transformation/",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "ERP Mastermind Forum",
+  "path": "/blog/category/erp-mastermind-forum/",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Financial Expertise",
+  "path": "/blog/category/blogs/financial-expertise/",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "For Business Users",
+  "path": "/blog/category/blogs-business-users/",
+  "description": "",
+  "count": 43
+ },
+ {
+  "name": "GenAI",
+  "path": "/blog/category/blogs/genai/",
+  "description": "",
+  "count": 0
+ },
+ {
+  "name": "Higher Education",
+  "path": "/blog/category/blogs/higher-education-blogs/",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Higher Education",
+  "path": "/blog/category/articles/higher-education/",
+  "description": "",
+  "count": 0
+ },
+ {
+  "name": "How-to",
+  "path": "/blog/category/how-to/",
+  "description": "",
+  "count": 10
+ },
+ {
+  "name": "IFRS 17",
+  "path": "/blog/category/ifrs-17/",
+  "description": "",
+  "count": 4
+ },
+ {
+  "name": "Informative",
+  "path": "/blog/category/informative/",
+  "description": "",
+  "count": 31
+ },
+ {
+  "name": "Knowledge Articles",
+  "path": "/blog/category/knowledge-articles/",
+  "description": "",
+  "count": 9
+ },
+ {
+  "name": "Managed Support Services",
+  "path": "/blog/category/managed-support-services/",
+  "description": "",
+  "count": 10
+ },
+ {
+  "name": "Microsoft Azure Purview",
+  "path": "/blog/category/microsoft-azure-purview/",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Oracle Cloud &amp; AI",
+  "path": "/blog/category/blogs/oracle-cloud-ai/",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "Oracle HCM",
+  "path": "/blog/category/oracle-hcm/",
+  "description": "",
+  "count": 15
+ },
+ {
+  "name": "Oracle IDR",
+  "path": "/blog/category/blogs/oracle-idr/",
+  "description": "",
+  "count": 1
+ },
+ {
+  "name": "ORMB",
+  "path": "/blog/category/ormb/",
+  "description": "",
+  "count": 4
+ },
+ {
+  "name": "Taxation",
+  "path": "/blog/category/taxation/",
+  "description": "",
+  "count": 3
+ },
+ {
+  "name": "Uncategorized",
+  "path": "/blog/category/uncategorized/",
+  "description": "",
+  "count": 6
+ }
+]

@@ -1,0 +1,19 @@
+from,to,status,reason
+/oracle-cloud-epm/,/oracle-cloud-epm-implementation/,301,404 today; linked from footer + blogs
+/contact/,/contact-us/,301,404 today; linked from 7 posts/pages
+/contact,/contact-us/,301,404 today
+/blog/,/blogs/,301,404 today; natural parent of /blog/* posts
+/pre-awards/,https://grantsnow.co.uk/,301,existing WP redirect - preserve
+/case-studies/oracle-cloud-erp-and-hcm-implementation-for-a-leading-insurer-draft/,/case-studies/oracle-cloud-erp-and-hcm-implementation-for-a-leading-insurer/,301,duplicate/draft - CONFIRM before enabling
+/case-studies/oracle-cloud-erp-and-hcm-implementation-for-a-leading-insurer-2/,/case-studies/oracle-cloud-erp-and-hcm-implementation-for-a-leading-insurer/,301,duplicate/draft - CONFIRM before enabling
+/case-studies/sap-to-oracle-cloud-erp-2/,/case-studies/sap-to-oracle-cloud-erp/,301,duplicate/draft - CONFIRM before enabling
+/case-studies/managed-support-services-for-a-global-bank-2/,/case-studies/managed-support-services-for-a-global-bank/,301,duplicate/draft - CONFIRM before enabling
+/case-studies/ifrs17-leading-uk-insurer-finance-transformation-case-study/,/case-studies/finance-transformation-and-ifrs17-implementation-for-a-leading-uk-insurer/,301,duplicate/draft - CONFIRM before enabling
+/oracle-cloud-financials-implementation-for-a-leading-uk-bank-drafted/,/case-studies/oracle-cloud-financials-implementation-for-a-leading-uk-bank/,301,duplicate/draft - CONFIRM before enabling
+/oracle-cloud-hcm-implementation-for-a-leading-uk-bulk-annuity-market-firm-drafted/,/case-studies/oracle-cloud-hcm-implementation-for-a-leading-uk-bulk-annuity-market-firm/,301,duplicate/draft - CONFIRM before enabling
+/hr-and-payroll-test/,/,301,test page - CONFIRM (or 410)
+/fp-homepage-redesign/,/,301,test page - CONFIRM (or 410)
+/blank-test-page/,/,301,test page - CONFIRM (or 410)
+/sample-page/,/,301,test page - CONFIRM (or 410)
+/ai-reporting-for-oracle-test-1/,/,301,test page - CONFIRM (or 410)
+/user-login/,/,301,WP login template - CONFIRM

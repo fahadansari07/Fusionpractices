@@ -1,0 +1,18 @@
+# Cloudflare Pages redirects (processed before static files). Source list: migration/redirects-host.csv.
+/contact /contact-us/ 301
+/contact/ /contact-us/ 301
+/oracle-cloud-epm /oracle-cloud-epm-implementation/ 301
+/oracle-cloud-epm/ /oracle-cloud-epm-implementation/ 301
+/blog /blogs/ 301
+/blog/ /blogs/ 301
+/pre-awards https://grantsnow.co.uk/ 301
+/pre-awards/ https://grantsnow.co.uk/ 301
+# Yoast sitemap names -> Astro sitemap
+/sitemap_index.xml /sitemap-index.xml 301
+/post-sitemap.xml /sitemap-index.xml 301
+/page-sitemap.xml /sitemap-index.xml 301
+/category-sitemap.xml /sitemap-index.xml 301
+/post_tag-sitemap.xml /sitemap-index.xml 301
+# RSS: WordPress served the feed at /feed/; the build writes feed/index.xml
+/feed /feed/ 301
+/feed/ /feed/index.xml 200

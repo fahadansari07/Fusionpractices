@@ -1,0 +1,469 @@
+<!-- URL /insights/hr-and-payroll/ | title: HR and Payroll: Six challenges, and how we solve them | cleaned Divi output, attributes stripped; REFERENCE ONLY -->
+<p></p>
+				<!-- ============================================================
+Fusion Practices | White Paper page
+HR and Payroll
+Paste into a WordPress "Custom HTML" block on a full-width page.
+All CSS scoped under .fp-page so it will not fight your theme.
+Rounded corners applied. Download strip removed. Lead form added.
+UPDATE: hero top corners are now square. Bottom corners stay rounded.
+============================================================ -->
+<link href="https://fonts.googleapis.com">
+<link href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<!-- ================= HERO ================= -->
+<header>
+<p>White paper</p> 
+<h1>HR and PayrollSix challenges, and how Fusion Practices solves them</h1>
+<p>A summary of what we talked through at our Oracle user group session, from the holiday pay record-keeping duty that came into force on 6 April 2026 to the payroll policy decisions no system makes for you.</p> 
+<p>For local authorities, universities, research institutes and charities running Oracle Cloud HR and Payroll, or about to.</p> 
+What the session covered
+<i>1</i><p>Holiday pay, and the new duty to prove it</p> 
+<i>2</i><p>Standard absences and the SOAK programme</p> 
+<i>3</i><p>The payroll parallel run</p> 
+<i>4</i><p>The payroll policy decisions you have to make</p> 
+</header>
+<!-- proof points -->
+<b>Six years</b><small>How long holiday and holiday pay records must be kept, under the duty in force since 6 April 2026</small>
+<b>500 employees</b><small>What a 5 per cent parallel run variance means in an organisation of 10,000 people</small>
+<b>Six challenges</b><small>Raised by customers in the session, and how Fusion Practices solves each one</small>
+<!-- ================= CONTENTS ================= -->
+<nav>
+<ul>
+<li>In this paper</li>
+<li><a href="#fp-summary">Executive summary</a></li>
+<li><a href="#fp-legislation">The legal requirement</a></li>
+<li><a href="#fp-holiday-pay">Holiday pay</a></li>
+<li><a href="#fp-historic-data">Historic data</a></li>
+<li><a href="#fp-absences">Standard absences</a></li>
+<li><a href="#fp-soak">SOAK programme</a></li>
+<li><a href="#fp-parallel-run">Parallel run</a></li>
+<li><a href="#fp-policy">Policy decisions</a></li>
+</ul>
+</nav>
+<!-- ================= 01 THE SESSION ================= -->
+01The session
+<h2>What we covered in our session</h2>
+<p>Thank you to everyone who joined our Oracle user group session. These sessions bring our customers together in one place so we can talk to each other, share what we are working on, and help each other get more out of the systems we all run.</p> 
+<p>We had people join from local authorities, universities, research institutes and the charity sector, and the discussion was as interactive as we hoped. HR and Payroll was the topic, and here is a summary of what we talked about and what Fusion Practices is doing about each of the problems raised.</p> 
+<p>Who was in the room</p> 
+<ul>
+<li>Local authorities</li>
+<li>Universities</li>
+<li>Research institutes</li>
+<li>Charity sector</li>
+</ul>
+<!-- ================= 02 EXECUTIVE SUMMARY ================= -->
+02Executive summary
+<h2>Executive summary</h2>
+<p>The strongest problems our customers raised, what Fusion Practices does about each one, and what the organisation gets out of it.</p> 
+<table>
+<colgroup><col><col><col></colgroup>
+<thead>
+<tr><th>Business problem</th><th>How Fusion Practices solves it</th><th>Business outcome</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Holiday pay has to be based on average earnings over the previous 52 paid weeks, and since 6 April 2026 that calculation has to be evidenced and kept for six years</td>
+<td>Two tested ways of running the average earnings calculation, one through absence recording and one through overtime, each leaving the calculation recorded in the system</td>
+<td>Leave paid on what people actually earn, with records that stand up to inspection</td>
+</tr>
+<tr>
+<td>Organisations that went live earlier never captured the historic weekly earnings the calculation needs</td>
+<td>We identify the affected employees and migrate their historic values so the calculation has something to read</td>
+<td>The calculation is correct from day one and the compliance work does not stall</td>
+</tr>
+<tr>
+<td>Every statutory change means another round of configuration work for an already stretched team</td>
+<td>We move you onto standard absence handling, which is the fully supported route</td>
+<td>Statutory change arrives ready to use, with no configuration effort</td>
+</tr>
+<tr>
+<td>Quarterly update problems are only discovered once they are already affecting live pay</td>
+<td>Our SOAK programme puts each quarterly update into one of your environments six weeks early</td>
+<td>Problems found and fixed before they reach live payroll</td>
+</tr>
+<tr>
+<td>A 5 per cent parallel run variance in a 10,000 person payroll is 500 employees who may be paid wrong</td>
+<td>We set tolerances by what the difference means to the employee, track who is still unreconciled by name, and agree a mitigation plan before go-live</td>
+<td>Nobody enters go-live with an unexplained pay difference, and month one is calmer</td>
+</tr>
+<tr>
+<td>Starter, leaver and salary visibility rules are policy decisions that get left to chance</td>
+<td>We put the decisions in front of you as decisions, then configure the system to match what you choose</td>
+<td>Policy decided deliberately, not discovered in month one</td>
+</tr>
+</tbody>
+</table>
+<p>These problems are common across local authorities, universities, research institutes, the charity sector and any organisation running Oracle Cloud HR and Payroll.</p> 
+<!-- ================= 03 THE LEGAL REQUIREMENT ================= -->
+03The legal requirement
+<h2>What the law has required since 6 April 2026</h2>
+<p>The points below are legislative requirements, not recommendations from Fusion Practices. They come from section 35 of the Employment Rights Act 2025, which inserted a new record-keeping duty into the Working Time Regulations 1998 and took effect on 6 April 2026. They apply to every UK employer, whatever payroll system it runs.</p> 
+Requirement one
+<h3>Keep adequate records showing you have complied</h3>
+<ul>
+<li>Employers must keep adequate records demonstrating that workers received the correct amount of annual leave, currently a minimum of 5.6 weeks a year.</li>
+<li>Until this duty came in, most employers in Great Britain had no legal obligation to keep holiday records at all.</li>
+</ul>
+Requirement two
+<h3>Show that leave was paid correctly, and how the figure was reached</h3>
+<ul>
+<li>The records have to evidence the calculation of holiday pay, not just the amount that was paid.</li>
+<li>That means showing which pay elements were included and which were left out, such as salary, overtime, commission, bonuses and allowances.</li>
+</ul>
+Requirement three
+<h3>Cover carry-forward and payment in lieu on termination</h3>
+<ul>
+<li>Records must cover payment for unused statutory leave when a contract ends.</li>
+<li>That includes any leave the worker was legally entitled to carry forward from the previous holiday year.</li>
+</ul>
+Requirement four
+<h3>Retain everything for six years</h3>
+<ul>
+<li>Records must be kept for six years, bringing holiday documentation into line with the retention already required for the national minimum wage.</li>
+<li>The Act allows records to be created and kept in whatever manner and format the employer reasonably thinks fit. No guidance has been issued on what counts as adequate, so the judgement sits with the employer.</li>
+</ul>
+Requirement five
+<h3>Failing to keep the records is a criminal offence, and enforcement has moved</h3>
+<ul>
+<li>Failure to keep adequate records dating back to 6 April 2026 is a criminal offence in itself, punishable by an unlimited fine.</li>
+<li>Enforcement sits with the Fair Work Agency, which launched on 7 April 2026 and takes over responsibilities previously held by HMRC and other bodies. It can inspect premises, interview workers, require records to be produced, and bring tribunal claims on behalf of workers.</li>
+<li>The agency is starting with other areas and will move on to holiday entitlement in time, but it has retrospective powers over holiday pay underpayments going back to December 2025.</li>
+<li>Where records show holiday pay was underpaid, the agency can demand the underpayment and add a penalty of 200 per cent of it, capped at 20,000 pounds per underpaid individual, halved to 100 per cent if paid within 14 days.</li>
+</ul>
+<p>Sources: Employment Rights Act 2025, section 35, amending the Working Time Regulations 1998. Commencement regulations published 16 March 2026. Summarised in published analysis from Lewis Silkin, DLA Piper, Baker McKenzie and Azets, March and April 2026. Checked July 2026. Verify against current guidance before publication.</p> 
+<!-- ================= 04 THE CHALLENGES ================= -->
+04The challenges
+<h2>Six challenges raised during the session</h2>
+<p>What our customers are dealing with, and what we are doing about each one.</p> 
+The challengeHow Fusion Practices solves it
+<p>Holiday pay must be based on average earnings over the previous 52 paid weeks, looking back as far as 104 weeks to find them, and since 6 April 2026 the calculation has to be evidenced for six years.</p> 
+<p>Two tested approaches, one through absence and one through overtime, both running the look-back and leaving an auditable record behind them.</p> 
+<p>Organisations that went live early never captured the weekly earnings history the calculation needs.</p> 
+<p>We find the affected employees and migrate their historic values, so the calculation is right from day one.</p> 
+<p>Custom absence plans mean configuration work for every statutory change.</p> 
+<p>We move you onto standard absences, so statutory change arrives ready to use.</p> 
+<p>Quarterly update problems are only found once they are already affecting live pay.</p> 
+<p>Our SOAK programme gives you the quarterly update six weeks early in one of your environments.</p> 
+<p>A 5 per cent parallel run variance in a 10,000 person payroll is 500 people who may be paid wrong.</p> 
+<p>We set tolerances by employee impact, track who is still unreconciled by name, and agree a mitigation plan before go-live.</p> 
+<p>Starter, leaver and salary visibility rules are policy decisions, not system settings.</p> 
+<p>We put the decisions in front of you, then configure to match your policy and your sector.</p> 
+<!-- 01 -->
+<article>
+Topic 01
+<h3>Are you paying holiday pay on average earnings, and can you prove it?</h3>
+<p><b>From the session</b>The new legislative requirement, and what we have built to meet it.</p> 
+<b>52 weeks</b><small>Paid weeks the average is taken over</small>
+<b>104 weeks</b><small>How far back to look to find 52 paid weeks</small>
+<b>6 years</b><small>How long the records must be kept</small>
+<b>2</b><small>Ways we have built it</small>
+<h4>The challenge</h4>
+<ul>
+<li>Holiday pay has to be based on normal earnings, not on the basic salary held in the system. The average is taken over the previous 52 paid weeks, and any week where the worker was paid nothing is skipped, so the calculation can need to look back as far as 104 weeks to find 52 paid weeks to average. That has been the law since April 2020.</li>
+<li>What changed on 6 April 2026 is that you now have to prove it. Employers must keep adequate records of holiday entitlement, leave taken and how holiday pay was calculated, and keep them for six years.</li>
+<li>Why this matters in practice: most organisations today pay holiday at the basic salary held in the system. If your people work regular overtime, or earn enhancements for unsocial hours, their normal earnings are higher than that basic figure. Every week of leave they take, their pay drops.</li>
+<li>The legislation treats that as unfair. If someone regularly earns those extra hours, an average of that earning should follow them into their leave.</li>
+</ul>
+<h4>How Fusion Practices solves it</h4>
+<ul>
+<li>We have built two ways of doing this. Both are in user testing now, with the first go-lives planned for later this year.</li>
+<li>The first works through absence. The employee records the absence, it goes for approval, and once approved the system looks back 104 weeks, works out the average earnings and pays the holiday at that rate.</li>
+<li>The second works through overtime. The employee books an overtime element, the line manager approves it, and the same look-back calculation runs from there.</li>
+<li>Which one suits you depends on how your people record their time and how your enhancements are paid. Working that out with you is one of the first things we do.</li>
+</ul>
+<h4>The benefit</h4>
+<ul>
+<li>Leave is paid on what people actually earn, not on the basic salary stored in the system.</li>
+<li>You meet the requirement, including keeping the records for six years.</li>
+<li>If you run 24/7 services this affects you now. If your people do not work regular overtime, the impact is smaller.</li>
+</ul>
+</article>
+<!-- 02 -->
+<article>
+Topic 02
+<h3>Making the calculation work if you went live early</h3>
+<p><b>From the session</b>The hardest part of the holiday pay work is historic data.</p> 
+<b>104 weeks</b><small>Now covered</small>
+<b>1</b><small>Migration script</small>
+<b>Day 1</b><small>Accurate from</small>
+<h4>The challenge</h4>
+<ul>
+<li>The average earnings calculation needs weekly earnings history to read. That history only started being captured a year or two ago, so organisations that went live before that never collected it.</li>
+<li>For those earlier periods the calculation has nothing to work from, so the average comes out wrong for anyone employed before that point.</li>
+<li>Being an early adopter should not turn into a compliance problem, and no payroll team should be rebuilding two years of earnings history manually.</li>
+</ul>
+<h4>How Fusion Practices solves it</h4>
+<ul>
+<li>We wrote a script that finds the affected employees and migrates their accumulated historic values into the right place.</li>
+<li>The calculation then works from day one, rather than only for pay periods after the history started being captured.</li>
+<li>The compliance work carries on rather than stalling while somebody tries to reconstruct the missing years.</li>
+</ul>
+<h4>The benefit</h4>
+<ul>
+<li>The 104-week look-back works even if you went live before the earnings history existed.</li>
+<li>No gap in the calculation for longer-serving employees.</li>
+<li>The compliance work does not stall on missing historic data.</li>
+</ul>
+</article>
+<!-- 03 -->
+<article>
+Topic 03
+<h3>Standard absences, three years on from a council customer</h3>
+<p><b>From the session</b>One of our council customers shared their experience, and three years on the benefits are clear.</p> 
+<b>3 years</b><small>Live on standard absences</small>
+<b>26A and 26B</b><small>Statutory change delivered ready to use</small>
+<b>0</b><small>Configuration work</small>
+<h4>The challenge</h4>
+<ul>
+<li>Many organisations built their own custom absence plans at go-live. Every statutory change since has meant another round of configuration work for a team that has plenty else to do.</li>
+<li>Support is also moving away from custom absence plans, while issues raised on standard absences are fully supported. Staying on custom plans slowly narrows the help available to you.</li>
+</ul>
+<h4>How Fusion Practices solves it</h4>
+<ul>
+<li>We move customers from custom plans onto standard absences, and prove the results against their own payroll before they rely on them.</li>
+<li>One of our council customers has run standard absences since going live three years ago. Assumed pensionable pay for the local government pension scheme is calculated for them, and after a year of checking the results they found no issues.</li>
+<li>Statutory change now arrives ready to use. This year's changes to statutory sick pay came through in the 26A quarterly update and could be used straight away, and the balances for neonatal leave arrived in 26B.</li>
+</ul>
+<h4>The benefit</h4>
+<ul>
+<li>Statutory change arrives ready to use, with no configuration effort from your team.</li>
+<li>Assumed pensionable pay for the local government pension scheme is calculated for you.</li>
+<li>You stay on the fully supported path as support moves away from custom plans.</li>
+</ul>
+</article>
+<!-- 04 -->
+<article>
+Topic 04
+<h3>The SOAK programme, quarterly updates six weeks early</h3>
+<p><b>From the session</b>Seeing each quarterly update before it reaches your live system.</p> 
+<b>6 weeks</b><small>Early access to each quarterly update</small>
+<b>1</b><small>Of your environments</small>
+<b>Weekly</b><small>Fixes all the way through</small>
+<h4>The challenge</h4>
+<ul>
+<li>Quarterly updates can introduce problems. Without an early look you meet them once they have already reached your live system and are affecting real pay and real people.</li>
+<li>By that point the problem is urgent, visible to the business, and being fixed under pressure.</li>
+</ul>
+<h4>How Fusion Practices solves it</h4>
+<ul>
+<li>Our SOAK programme puts the quarterly update into one of your environments six weeks before it reaches production.</li>
+<li>It does mean extra testing. In return you find the problems early, the service requests you raise get worked very quickly, and fixes come through weekly across the whole testing window.</li>
+<li>We run the testing alongside your team, so the effort does not land entirely on the people who also have a payroll to deliver.</li>
+</ul>
+<h4>The benefit</h4>
+<ul>
+<li>Problems are found six weeks before the update reaches your live system.</li>
+<li>The service requests you raise get worked very quickly.</li>
+<li>Weekly fixes all the way through the testing window.</li>
+</ul>
+</article>
+<!-- 05 -->
+<article>
+Topic 05
+<h3>Payroll parallel run, and what your variance means in people</h3>
+<p><b>From the session</b>Practical advice from a payroll manager who has been through it.</p> 
+<b>500 employees</b><small>What a 5 per cent variance means in a payroll of 10,000</small>
+<b>99%</b><small>Gross and net matched on their last run</small>
+<b>About 5p</b><small>Tolerance achieved</small>
+<b>2 to 3</b><small>Parallel runs planned and run</small>
+<h4>The challenge</h4>
+<ul>
+<li>A variance percentage on its own tells you very little. Work out what it means in people. If your parallel run is out by 5 per cent and you employ 10,000 people, that is 500 employees who may be paid wrong, all of them ringing you on payday, on top of your normal calls, while your team is still learning a new system.</li>
+<li>Context matters as well. A 20p tax difference between the two systems that you can explain is fine. A 20p shortfall in someone's gross pay is not, because they will call.</li>
+<li>The harder question is what is still open at the end. How many people have not reconciled, what is being done about each of them, and what happens if they are still unresolved on the day you go live.</li>
+</ul>
+<h4>How Fusion Practices solves it</h4>
+<ul>
+<li>We set tolerances by what the difference means to the employee rather than by one blanket number, and we size the number of runs to the state of your data. Their last parallel run matched 99 per cent on gross and net pay within a tolerance of about 5p. They planned two runs and did three because of data migration issues. Two can be enough if the runs are good.</li>
+<li>We track the unreconciled population by name, not by percentage. For every person still showing a difference we record the reason, the action being taken and who owns it, and we agree a mitigation plan before go-live so nobody enters their first live pay run with a difference nobody has explained, however small.</li>
+<li>We get senior payroll people from your business-as-usual team involved. If they cannot join the runs, we ask them to write down the odd scenarios they deal with, such as retro going back 12 months, or one person holding two assignments on different terms and conditions. Those are the cases that appear in month one.</li>
+<li>We write the how-to guides before the team touches the new system, track testing against the plan, and resolve issues as they come up rather than parking them. At go-live we run the live payroll early and reconcile employer liabilities, statutory payments, national insurance, apprenticeship levy and pensions, which are the ones most often missed. And we look after your payroll team. They carry the responsibility for this payroll and they need support.</li>
+</ul>
+<h4>The benefit</h4>
+<ul>
+<li>Fewer wrong-pay calls in month one, because tolerances are set by what the difference means to the employee.</li>
+<li>You reach go-live knowing exactly how many people are still unreconciled, why, and what is being done about each one.</li>
+<li>Nobody is left carrying a pay difference, however small, that nobody has explained.</li>
+</ul>
+</article>
+<!-- 06 -->
+<article>
+Topic 06
+<h3>Weekend starters, leavers and who can see salary</h3>
+<p><b>From the session</b>An open discussion closed the session, on the decisions the system does not make for you.</p> 
+<b>2</b><small>Policy decisions to make</small>
+<b>Either</b><small>The system can do it both ways</small>
+<b>Month 1</b><small>When it surfaces if nobody decides</small>
+<h4>The challenge</h4>
+<ul>
+<li>If someone starts on Monday the 3rd and the 1st and 2nd fall on a weekend, do you pay them from the 1st or the 3rd? The same question applies when people leave.</li>
+<li>We also compared notes on who inside HR can see salary data. It is common to find the whole HR team can, and whether that is a problem depends on your sector.</li>
+<li>Neither of these is a system setting waiting to be switched on. They are policy decisions, and if nobody makes them deliberately they surface in month one after go-live.</li>
+</ul>
+<h4>How Fusion Practices solves it</h4>
+<ul>
+<li>We put these in front of you as decisions, help you land on the answer that fits your sector and your terms and conditions, then configure the system to match.</li>
+<li>On starters and leavers, most organisations on the call pay strictly from the actual start date, on the basis that the previous employer will have paid up to the weekend and the contract itself states the 3rd. The same logic applies to leavers, paid up to the Friday. The exception raised was teachers, whose terms say term starts on 1 September, so they are paid from the 1st even if they walk into the school on the 6th.</li>
+<li>On access, most public sector organisations give the whole HR team access to salary data, and because grade structures are defined and visible that works. In the private sector, where pay is negotiated individually, it is common to restrict salary visibility to one person within HR through a separate security profile. If you want to restrict access, that is how it is done.</li>
+</ul>
+<h4>The benefit</h4>
+<ul>
+<li>Starter and leaver rules decided on purpose, not discovered in month one.</li>
+<li>Salary visibility set to match your sector and your pay model.</li>
+<li>The system configured to match the policy you have chosen.</li>
+</ul>
+</article>
+<!-- ================= 05 KEY MESSAGES ================= -->
+05Key messages
+<h2>If you take five things from the session, take these</h2>
+One
+<h3>Paying holiday pay correctly is no longer enough. You have to be able to prove it</h3>
+<ul>
+<li>Holiday pay must be based on average earnings over the previous 52 paid weeks, looking back as far as 104 weeks to find them.</li>
+<li>Since 6 April 2026 you must also keep adequate records of entitlement, leave taken and how the pay was calculated, for six years. Not keeping them is a criminal offence.</li>
+<li>This is a legislative requirement, not a recommendation. It applies whatever system you run.</li>
+<li>We have built two ways to run the calculation, one through absence and one through overtime, and both are in testing now.</li>
+</ul>
+Two
+<h3>Let statutory change arrive ready to use, not as another configuration job</h3>
+<ul>
+<li>Standard absences take statutory updates straight through, with no configuration work from your team.</li>
+<li>A council customer has run them for three years and found no issues.</li>
+<li>As support moves away from custom absence plans, standard keeps you supported.</li>
+</ul>
+Three
+<h3>Find update problems six weeks before they reach live pay</h3>
+<ul>
+<li>Our SOAK programme gives you each quarterly update early in one of your environments.</li>
+<li>It means extra testing, but problems are caught before they affect real people, with weekly fixes throughout.</li>
+</ul>
+Four
+<h3>A 5 per cent parallel run variance in a payroll of 10,000 is 500 people paid wrong</h3>
+<ul>
+<li>Translate the percentage into people before you agree to it.</li>
+<li>Set tolerances by what the difference means to the employee, not by one blanket number.</li>
+<li>Know how many people are still unreconciled, what is being done about each one, and what the mitigation plan is before go-live.</li>
+<li>Look after your payroll team. They carry the responsibility for this payroll and they need support.</li>
+</ul>
+Five
+<h3>Some payroll rules are policy, not settings</h3>
+<ul>
+<li>Weekend starters and leavers, and who can see salary, are decisions you have to make on purpose.</li>
+<li>The system can do it either way. Decide deliberately rather than discover it in month one.</li>
+</ul>
+<!-- ================= 06 WHO THIS IS FOR ================= -->
+06Who this is for
+<h2>Teams running Oracle Cloud HR and Payroll</h2>
+<p>This is for organisations that need to meet the new holiday pay requirement and get more out of standard functionality, in particular public sector and not-for-profit employers with the local government pension scheme, 24/7 services or regular overtime, and payroll teams planning or running a parallel run ahead of go-live.</p> 
+<h4>HR and payroll leaders</h4>
+<ul>
+<li>HR Director</li>
+<li>Head of Payroll</li>
+<li>Payroll Manager</li>
+<li>Reward Manager</li>
+</ul>
+<h4>Oracle Human Capital Management application owners</h4>
+<ul>
+<li>Oracle Human Capital Management Manager</li>
+<li>HR Systems Manager</li>
+<li>Human Resources Information Systems Lead</li>
+<li>Enterprise Applications Manager</li>
+</ul>
+<h4>Finance and pensions</h4>
+<ul>
+<li>Finance Manager</li>
+<li>Pensions Manager, local government pension scheme</li>
+<li>Payroll Controller</li>
+</ul>
+<!-- ===== lead-capture form ===== -->
+<!-- ============================================================
+Fusion Practices | HR and Payroll lead-capture form (refreshed)
+Page: https://fusionpractices.com/whitepapers/hr-and-payroll-test/
+Type: 2-field contact / lead-capture (no PDF download)
+Snov: verify + enrich (public endpoints, no keys in this file)
+Asset: FP_WP_HRPayroll
+Place via WPCode (HTML snippet). Do not paste into a rich-text editor.
+Only the look changed: rounded corners, softer card, brand navy and gold.
+Field names, IDs, Zoho tags and script logic are untouched.
+============================================================ -->
+<svg>
+<rect></rect>
+<path></path>
+<path></path>
+</svg>
+<p>HR and Payroll</p> 
+<h3>Talk through any of these with us</h3>
+<p>
+Leave your details and our HR and Payroll team will get in touch to work through
+the topics that apply to you, starting with where you stand against the
+record-keeping duty.
+</p> 
+<form>
+<label>Full name *</label>
+<input>
+<label>Work email *</label>
+<input>
+<p></p> 
+<p></p> 
+<button>
+Book a session
+</button>
+<p>
+We use your details to respond to this request. Read our
+<a href="https://fusionpractices.com/privacy-policy/">privacy policy</a>.
+</p> 
+<!-- Fields Zoho receives. Filled by script, never shown. -->
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<!-- Zoho Campaigns system tags. Do not edit any value below. -->
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<input>
+<!-- End Zoho system tags -->
+</form>
+<svg>
+<path></path>
+</svg>
+<h4>Thanks, we have your details</h4>
+<p>Our HR and Payroll team will be in touch shortly to arrange a session. Your copy of the white paper is downloading now.</p> 
+<button>
+<svg>
+<path></path>
+<path></path>
+<path></path>
+</svg>
+Download the white paper
+</button>
+<p>If the download did not start, use the button above.</p> 
+<iframe></iframe>
+<!-- ===== end lead-capture form ===== -->
+<!-- ================= PDF EXPORT ROUTINE =================
+No button here. This exposes window.fpPrintWhitepaper(), which the
+lead-capture form calls once a visitor has booked a session. It isolates
+the white paper from the theme header, footer and chat widget, prints,
+then puts everything back. -->
+<!-- ================= end PDF export routine ================= -->
+			<p></p>

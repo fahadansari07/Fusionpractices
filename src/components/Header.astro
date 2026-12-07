@@ -1,0 +1,119 @@
+---
+import { mainNav, contactLink, type NavItem } from '../data/nav';
+const ext = (h?: string) => !!h && h.startsWith('http');
+---
+<header class="site-header">
+  <div class="hd">
+    <a href="/" class="logo" aria-label="Fusion Practices home">
+      <img class="logo-w" src="/wp-content/uploads/2026/07/FP_logo_W.png" alt="Fusion Practices" width="244" height="36" />
+      <img class="logo-b" src="/wp-content/uploads/2026/07/FP_logo_B.png" alt="" width="244" height="36" />
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav id="main-nav" aria-label="Main">
+      <ul class="menu">
+        {mainNav.map((item) => (
+          <li class:list={[{ 'has-sub': item.children }]}>
+            {item.href ? <a href={item.href}>{item.label}</a> : <button type="button" class="parent" aria-haspopup="true">{item.label}</button>}
+            {item.children && <button type="button" class="sub-toggle" aria-expanded="false" aria-label={`${item.label} submenu`}></button>}
+            {item.children && (
+              <ul class="sub">
+                {item.children.map((c: NavItem) => (
+                  <li class:list={[{ 'has-sub': c.children }]}>
+                    {c.href ? <a href={c.href} target={ext(c.href) ? '_blank' : undefined} rel={ext(c.href) ? 'noopener' : undefined}>{c.label}</a> : <span class="parent">{c.label}</span>}
+                    {c.children && <button type="button" class="sub-toggle" aria-expanded="false" aria-label={`${c.label} submenu`}></button>}
+                    {c.children && (
+                      <ul class="sub">
+                        {c.children.map((g: NavItem) => (
+                          <li><a href={g.href} target={ext(g.href) ? '_blank' : undefined} rel={ext(g.href) ? 'noopener' : undefined}>{g.label}</a></li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+        <li class="cta"><a href={contactLink.href}>{contactLink.label}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.burger')!;
+  const setNav = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('nav-open', open);
+  };
+  btn.addEventListener('click', () => setNav(btn.getAttribute('aria-expanded') !== 'true'));
+  // Mobile: each parent expands on its own toggle; a parent without a link (button/span) toggles too.
+  const toggle = (li: Element) => {
+    const t = li.querySelector(':scope > .sub-toggle')!;
+    const open = t.getAttribute('aria-expanded') !== 'true';
+    t.setAttribute('aria-expanded', String(open));
+    li.classList.toggle('open', open);
+  };
+  document.querySelectorAll('#main-nav .has-sub').forEach((li) => {
+    li.querySelector(':scope > .sub-toggle')!.addEventListener('click', () => toggle(li));
+    li.querySelector(':scope > .parent')?.addEventListener('click', () => { if (matchMedia('(max-width: 980px)').matches) toggle(li); });
+  });
+  // Esc closes the mobile menu, or the open desktop dropdown (until the pointer/focus leaves it).
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (document.body.classList.contains('nav-open')) { setNav(false); btn.focus(); return; }
+    const top = (document.activeElement as HTMLElement | null)?.closest('#main-nav .menu > li');
+    if (!top) return;
+    top.classList.add('esc');
+    (top.querySelector(':scope > a, :scope > .parent') as HTMLElement).focus();
+    const reset = () => top.classList.remove('esc');
+    top.addEventListener('mouseleave', reset, { once: true });
+    top.addEventListener('focusout', (ev) => { if (!top.contains((ev as FocusEvent).relatedTarget as Node)) reset(); });
+  });
+</script>
+
+<style>
+  /* Navy at the top, white once scrolled (live Divi header colours); sticky so content never slides under it. */
+  .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12, 23, 62, 0.97); transition: background-color 0.4s, box-shadow 0.4s; }
+  .site-header.scrolled { background: rgba(255, 255, 255, 0.99); box-shadow: 0 5px 10px rgba(102, 102, 102, 0.1); }
+  .logo-b, .scrolled .logo-w { display: none !important; }
+  .scrolled .logo-b { display: block !important; }
+  .scrolled .menu > li:not(.cta) > a, .scrolled .menu > li > .parent { color: #333; }
+  .has-sub.esc > .sub { display: none !important; }
+  .sub-toggle { display: none; }
+  .hd { max-width: 1200px; width: 90%; margin: 0 auto; height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .logo { flex-shrink: 0; }
+  .logo img { height: 36px; width: auto; display: block; }
+  .menu { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 22px; }
+  .menu > li { position: relative; }
+  .menu > li > a, .menu > li > .parent { color: #fff; font: 600 14px/1 Poppins, sans-serif; background: none; border: 0; padding: 38px 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .menu > li.has-sub > a::after, .menu > li.has-sub > .parent::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); }
+  .menu > li > a:hover, .menu > li > .parent:hover { opacity: 0.75; }
+  .menu > li.cta > a { background: #ffcc00; color: #000 !important; border-radius: 8px; padding: 10px 30px !important; }
+  .sub { list-style: none; margin: 0; padding: 12px 0; position: absolute; top: 100%; left: 0; width: 300px; background: #1b2750; border-top: 3px solid #facc33; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); display: none; }
+  .sub .sub { top: -15px; left: 100%; }
+  /* display:none (not visibility) so closed fly-outs never widen the page */
+  @media (min-width: 981px) { .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: block; } }
+  .sub a, .sub .parent { display: block; color: #fff; font: 600 14px/1.4 Poppins, sans-serif; padding: 8px 20px; text-decoration: none; }
+  .sub a:hover { background: rgba(255, 255, 255, 0.05); opacity: 0.8; }
+  .burger { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+  .burger span { display: block; width: 26px; height: 3px; background: #ffcc00; margin: 5px 0; }
+
+  @media (max-width: 980px) {
+    .burger { display: block; }
+    nav { display: none; position: absolute; top: 90px; left: 0; right: 0; background: #1b2750; border-top: 3px solid #facc33; max-height: calc(100vh - 90px); overflow: auto; }
+    :global(body.nav-open) nav { display: block; }
+    .menu { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 5%; }
+    .menu > li > a, .menu > li > .parent { padding: 12px 0; }
+    .sub, .sub .sub { position: static; opacity: 1; visibility: visible; width: auto; border: 0; box-shadow: none; background: none; padding: 0 0 0 16px; display: none; }
+    .has-sub.open > .sub { display: block; }
+    .has-sub { position: relative; }
+    .sub-toggle { display: block; position: absolute; right: 0; top: 4px; width: 40px; height: 36px; background: none; border: 0; cursor: pointer; color: #fff; }
+    .sub-toggle::after { content: ''; display: block; margin: auto; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
+    .sub-toggle[aria-expanded='true']::after { transform: rotate(-135deg); }
+    .menu > li.has-sub > a::after, .menu > li.has-sub > .parent::after { content: none; }
+    .scrolled .menu > li:not(.cta) > a, .scrolled .menu > li > .parent { color: #fff; }
+    .cta { padding: 12px 0; }
+  }
+</style>

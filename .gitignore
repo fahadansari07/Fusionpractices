@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+import.log
+import-failures.txt
+test-results/
+playwright-report/
+migration/wp-raw/
+migration/wp-capture/
+migration/visual-report/
+migration/capture.log
+migration/test-run.log
+migration/test-results.json
+.env*
