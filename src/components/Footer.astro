@@ -1,7 +1,18 @@
 ---
-import { footerColumns, social } from '../data/nav';
+import { footerColumns, social, contactLink } from '../data/nav';
+// Simple-icons style glyphs for the four social profiles (§9.6), keyed by label.
+const icons: Record<string, string> = {
+  LinkedIn: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z',
+  YouTube: 'M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z',
+  Twitter: 'M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.2H4.3l13.3 17.4z',
+  Instagram: 'M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 1 0 0 10.2 5.1 5.1 0 0 0 0-10.2zm0 8.4a3.3 3.3 0 1 1 0-6.6 3.3 3.3 0 0 1 0 6.6zm5.3-9.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z',
+};
 ---
 <footer class="site-footer">
+  <div class="brand">
+    <a href="/" aria-label="Fusion Practices home"><img src="/wp-content/uploads/2026/07/FP_logo_W.png" alt="Fusion Practices" width="244" height="36" loading="lazy" decoding="async" /></a>
+    <a class="btn btn-primary btn-sm" href={contactLink.href}>{contactLink.label}</a>
+  </div>
   <div class="cols">
     {footerColumns.map((col) => (
       <div>
@@ -13,7 +24,9 @@ import { footerColumns, social } from '../data/nav';
         </ul>
         {col.title === 'Fusion Practices' && (
           <ul class="social" aria-label="Social media">
-            {social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+            {social.map((s) => (
+              <li><a href={s.href} target="_blank" rel="noopener" aria-label={`${s.label} (opens in a new tab)`}><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d={icons[s.label]} /></svg></a></li>
+            ))}
           </ul>
         )}
       </div>
@@ -23,18 +36,28 @@ import { footerColumns, social } from '../data/nav';
 </footer>
 
 <style>
-  .site-footer { background: #09122b; color: #fff; }
-  .cols { max-width: 1080px; width: 80%; margin: 0 auto; padding: 60px 0 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-  h2 { color: #fff; font-size: 26px; font-weight: 500; margin: 0 0 16px; }
+  .site-footer { background: var(--fp-footer); color: #fff; }
+  .brand, .cols { max-width: 1080px; width: 80%; margin: 0 auto; }
+  .brand { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px 0 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .brand img { height: 36px; width: auto; display: block; }
+  .brand .btn { margin: 0; }
+  .cols { padding: 40px 0 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  h2 { color: #fff; font-size: 22px; font-weight: 500; margin: 0 0 16px; }
   ul { list-style: none; padding: 0; margin: 0; }
-  li { padding: 4px 0 4px 14px; position: relative; }
-  li::before { content: '•'; position: absolute; left: 0; color: #ffcc00; }
-  a { color: #fff; font-size: 14px; text-decoration: none; }
-  a:hover { color: #ffcc00; }
-  .social { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 18px; }
-  .social li { padding-left: 0; }
+  li { padding: 4px 0 4px 16px; position: relative; }
+  li::before { content: ''; position: absolute; left: 0; top: 0.95em; width: 6px; height: 6px; border-radius: 50%; background: var(--fp-yellow); transition: transform 200ms var(--fp-ease-out); }
+  li:hover::before { transform: scale(1.4); }
+  /* §9.5 underline drawn from the left, slight shift, colour to yellow. */
+  li a { color: #fff; font-size: 14px; text-decoration: none; display: inline-block; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: color 200ms, background-size 300ms var(--fp-ease-out), transform 200ms var(--fp-ease-out); }
+  li a:hover, li a:focus-visible { color: var(--fp-yellow); background-size: 100% 1px; transform: translateX(2px); }
+  /* §9.6 social circles */
+  .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+  .social li { padding: 0; }
   .social li::before { content: none; }
-  .bottom { background: #0a1330; }
-  .bottom p { max-width: 1080px; width: 80%; margin: 0 auto; padding: 15px 0; color: #666; font-size: 14px; }
+  .social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.3); background: none; transition: background-color 200ms, color 200ms, border-color 200ms, transform 200ms var(--fp-ease-out); }
+  .social a:hover, .social a:focus-visible { background: var(--fp-yellow); border-color: var(--fp-yellow); color: var(--fp-navy); transform: translateY(-2px); }
+  .bottom { background: var(--fp-footer-bottom); }
+  .bottom p { max-width: 1080px; width: 80%; margin: 0 auto; padding: 15px 0; color: rgba(255, 255, 255, 0.6); font-size: 14px; }
   @media (max-width: 780px) { .cols { grid-template-columns: 1fr; } }
+  @media (hover: none) { li a:hover, .social a:hover { transform: none; } }
 </style>

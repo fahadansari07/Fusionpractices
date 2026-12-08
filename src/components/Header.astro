@@ -1,6 +1,24 @@
 ---
+// Site header. Desktop (> 1200 px): animated dropdowns with hover intent; "Services" and "Products and Accelerators"
+// open a two-column mega menu (list left, preview right, copy taken from the service pages' meta descriptions and
+// the products page). ≤ 1200 px: full-height slide-in panel with accordion sub-menus, focus trap and backdrop.
 import { mainNav, contactLink, type NavItem } from '../data/nav';
+import { records, decode } from '../lib/content';
+import { products } from '../lib/products';
+
 const ext = (h?: string) => !!h && h.startsWith('http');
+const path = Astro.url.pathname;
+const hrefs = (n: NavItem): string[] => [n.href?.split('#')[0] ?? '', ...(n.children ?? []).flatMap(hrefs)];
+const isActive = (n: NavItem) => hrefs(n).includes(path);
+const desc = (href?: string) => decode(records.find((r) => r.path === href)?.description ?? '');
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+type Preview = { title: string; text: string; href: string; image?: string };
+// Mega menus: preview per left-hand item, in the same order as the item's children.
+const mega: Record<string, Preview[]> = {
+  Services: (mainNav.find((n) => n.label === 'Services')?.children ?? []).map((c) => ({ title: c.label, text: desc(c.href), href: c.href! })),
+  'Products and Accelerators': products.map((p) => ({ title: p.name, text: p.tagline, href: p.href, image: p.image })),
+};
 ---
 <header class="site-header">
   <div class="hd">
@@ -9,56 +27,151 @@ const ext = (h?: string) => !!h && h.startsWith('http');
       <img class="logo-b" src="/wp-content/uploads/2026/07/FP_logo_B.png" alt="" width="244" height="36" />
     </a>
     <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="nav-backdrop" aria-hidden="true"></div>
     <nav id="main-nav" aria-label="Main">
       <ul class="menu">
-        {mainNav.map((item) => (
-          <li class:list={[{ 'has-sub': item.children }]}>
-            {item.href ? <a href={item.href}>{item.label}</a> : <button type="button" class="parent" aria-haspopup="true">{item.label}</button>}
-            {item.children && <button type="button" class="sub-toggle" aria-expanded="false" aria-label={`${item.label} submenu`}></button>}
-            {item.children && (
-              <ul class="sub">
-                {item.children.map((c: NavItem) => (
-                  <li class:list={[{ 'has-sub': c.children }]}>
-                    {c.href ? <a href={c.href} target={ext(c.href) ? '_blank' : undefined} rel={ext(c.href) ? 'noopener' : undefined}>{c.label}</a> : <span class="parent">{c.label}</span>}
-                    {c.children && <button type="button" class="sub-toggle" aria-expanded="false" aria-label={`${c.label} submenu`}></button>}
-                    {c.children && (
-                      <ul class="sub">
-                        {c.children.map((g: NavItem) => (
-                          <li><a href={g.href} target={ext(g.href) ? '_blank' : undefined} rel={ext(g.href) ? 'noopener' : undefined}>{g.label}</a></li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-        <li class="cta"><a href={contactLink.href}>{contactLink.label}</a></li>
+        {mainNav.map((item, k) => {
+          const previews = mega[item.label];
+          const id = `sub-${slug(item.label)}`;
+          return (
+            <li class:list={[{ 'has-sub': item.children, 'has-mega': previews, 'is-current': isActive(item) }]} style={`--k:${k}`}>
+              {item.href
+                ? <a href={item.href} aria-current={item.href === path ? 'page' : undefined}>{item.label}</a>
+                : <button type="button" class="parent" aria-expanded="false" aria-controls={id}>{item.label}</button>}
+              {item.children && <button type="button" class="sub-toggle" aria-expanded="false" aria-controls={id} aria-label={`${item.label} submenu`}></button>}
+              {item.children && previews && (
+                <div class="sub mega" id={id}>
+                  <ul class="mega-list">
+                    {item.children.map((c, i) => (
+                      <li style={`--k:${i}`}>
+                        <a href={c.href} data-i={i} aria-describedby={`${id}-d${i}`}>{c.label}</a>
+                        {c.children && (
+                          <ul class="mega-sub">
+                            {c.children.map((g) => <li><a href={g.href}>{g.label}</a></li>)}
+                          </ul>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  <span class="mega-bar" aria-hidden="true"></span>
+                  <div class="mega-previews" aria-hidden="true">
+                    {previews.map((p, i) => (
+                      <div class:list={['mega-prev', { 'is-active': i === 0 }]}>
+                        {p.image && <img data-src={p.image} alt="" width="120" height="120" />}
+                        <div>
+                          <p class="mega-title">{p.title}</p>
+                          <p id={`${id}-d${i}`}>{p.text}</p>
+                          <a class="link-arrow" href={p.href} tabindex="-1">Know More</a>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {item.children && !previews && (
+                <ul class="sub" id={id}>
+                  {item.children.map((c: NavItem, i) => (
+                    <li class:list={[{ 'has-sub': c.children }]} style={`--k:${i}`}>
+                      {c.href ? <a href={c.href} target={ext(c.href) ? '_blank' : undefined} rel={ext(c.href) ? 'noopener' : undefined}>{c.label}</a> : <span class="parent">{c.label}</span>}
+                      {c.children && <button type="button" class="sub-toggle" aria-expanded="false" aria-label={`${c.label} submenu`}></button>}
+                      {c.children && (
+                        <ul class="sub">
+                          {c.children.map((g: NavItem) => (
+                            <li><a href={g.href} target={ext(g.href) ? '_blank' : undefined} rel={ext(g.href) ? 'noopener' : undefined}>{g.label}</a></li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
+        <li class="cta" style={`--k:${mainNav.length}`}><a href={contactLink.href} class="btn btn-primary btn-sm">{contactLink.label}</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('.burger')!;
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const btn = header.querySelector<HTMLButtonElement>('.burger')!;
+  const nav = header.querySelector<HTMLElement>('#main-nav')!;
+  const narrow = matchMedia('(max-width: 1200px)');
+
+  // Scroll state: solid white, compact (90 → 72 px) after 24 px. --fp-header-h follows so anchor offsets stay right.
+  const onScroll = () => {
+    const on = scrollY > 24;
+    header.classList.toggle('scrolled', on);
+    document.documentElement.classList.toggle('hdr-compact', on);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile panel: body scroll lock, focus trap, Esc/backdrop close.
   const setNav = (open: boolean) => {
     btn.setAttribute('aria-expanded', String(open));
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.classList.toggle('nav-open', open);
   };
   btn.addEventListener('click', () => setNav(btn.getAttribute('aria-expanded') !== 'true'));
-  // Mobile: each parent expands on its own toggle; a parent without a link (button/span) toggles too.
+  header.querySelector('.nav-backdrop')!.addEventListener('click', () => setNav(false));
+  narrow.addEventListener('change', () => setNav(false));
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !document.body.classList.contains('nav-open')) return;
+    const items = [btn, ...nav.querySelectorAll<HTMLElement>('a, button')].filter((el) => el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden');
+    const i = items.indexOf(document.activeElement as HTMLElement);
+    const next = e.shiftKey ? (i <= 0 ? items.length - 1 : i - 1) : (i === items.length - 1 ? 0 : i + 1);
+    e.preventDefault();
+    items[next].focus();
+  });
+
+  // Mobile accordions: each parent expands on its own toggle; a parent without a link (button/span) toggles too.
   const toggle = (li: Element) => {
     const t = li.querySelector(':scope > .sub-toggle')!;
     const open = t.getAttribute('aria-expanded') !== 'true';
     t.setAttribute('aria-expanded', String(open));
+    li.querySelector(':scope > .parent')?.setAttribute('aria-expanded', String(open));
     li.classList.toggle('open', open);
   };
-  document.querySelectorAll('#main-nav .has-sub').forEach((li) => {
-    li.querySelector(':scope > .sub-toggle')!.addEventListener('click', () => toggle(li));
-    li.querySelector(':scope > .parent')?.addEventListener('click', () => { if (matchMedia('(max-width: 980px)').matches) toggle(li); });
+  nav.querySelectorAll('.has-sub').forEach((li) => {
+    li.querySelector(':scope > .sub-toggle')?.addEventListener('click', () => toggle(li));
+    li.querySelector(':scope > .parent')?.addEventListener('click', () => { if (narrow.matches) toggle(li); });
   });
+
+  // Desktop: keep aria-expanded in step with the CSS hover/focus panels.
+  nav.querySelectorAll<HTMLElement>('.menu > .has-sub').forEach((li) => {
+    const p = li.querySelector(':scope > .parent');
+    const set = (v: boolean) => { if (!narrow.matches) p?.setAttribute('aria-expanded', String(v)); };
+    li.addEventListener('mouseenter', () => set(true));
+    li.addEventListener('mouseleave', () => set(li.contains(document.activeElement)));
+    li.addEventListener('focusin', () => set(true));
+    li.addEventListener('focusout', (e) => { if (!li.contains((e as FocusEvent).relatedTarget as Node)) set(false); });
+    // ArrowDown on a top item moves into its panel.
+    li.querySelector(':scope > a, :scope > .parent')?.addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key !== 'ArrowDown' || narrow.matches) return;
+      e.preventDefault();
+      li.querySelector<HTMLElement>('.sub a')?.focus();
+    });
+  });
+
+  // Mega menus: hovering/focusing an item crossfades its preview; images load on first open.
+  nav.querySelectorAll<HTMLElement>('.mega').forEach((m) => {
+    const prevs = [...m.querySelectorAll<HTMLElement>('.mega-prev')];
+    const bar = m.querySelector<HTMLElement>('.mega-bar')!;
+    const pick = (a: HTMLElement) => {
+      const i = Number(a.dataset.i);
+      prevs.forEach((p, j) => p.classList.toggle('is-active', i === j));
+      bar.style.transform = `translateY(${a.offsetTop}px) scaleY(${a.offsetHeight})`;
+    };
+    m.querySelectorAll<HTMLElement>('a[data-i]').forEach((a) => { a.addEventListener('mouseenter', () => pick(a)); a.addEventListener('focus', () => pick(a)); });
+    m.closest('li')!.addEventListener('mouseenter', () => {
+      m.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => { img.src = img.dataset.src!; img.removeAttribute('data-src'); });
+      pick(m.querySelector<HTMLElement>('a[data-i="0"]')!);
+    }, { once: true });
+  });
+
   // Esc closes the mobile menu, or the open desktop dropdown (until the pointer/focus leaves it).
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -66,6 +179,7 @@ const ext = (h?: string) => !!h && h.startsWith('http');
     const top = (document.activeElement as HTMLElement | null)?.closest('#main-nav .menu > li');
     if (!top) return;
     top.classList.add('esc');
+    top.querySelector(':scope > .parent')?.setAttribute('aria-expanded', 'false');
     (top.querySelector(':scope > a, :scope > .parent') as HTMLElement).focus();
     const reset = () => top.classList.remove('esc');
     top.addEventListener('mouseleave', reset, { once: true });
@@ -74,46 +188,98 @@ const ext = (h?: string) => !!h && h.startsWith('http');
 </script>
 
 <style>
-  /* Navy at the top, white once scrolled (live Divi header colours); sticky so content never slides under it. */
-  .site-header { position: sticky; top: 0; z-index: 100; background: rgba(12, 23, 62, 0.97); transition: background-color 0.4s, box-shadow 0.4s; }
-  .site-header.scrolled { background: rgba(255, 255, 255, 0.99); box-shadow: 0 5px 10px rgba(102, 102, 102, 0.1); }
+  /* Fixed (body has the 90 px offset) so the 90 → 72 px shrink never moves the page content. */
+  .site-header { position: fixed; inset: 0 0 auto; z-index: 100; background: rgba(12, 23, 62, 0.97); transition: background-color 300ms var(--fp-ease-out), box-shadow 300ms var(--fp-ease-out); }
+  .site-header.scrolled { background: rgba(255, 255, 255, 0.99); box-shadow: var(--fp-shadow-1); }
+  :global(body) { padding-top: 90px; }
   .logo-b, .scrolled .logo-w { display: none !important; }
   .scrolled .logo-b { display: block !important; }
-  .scrolled .menu > li:not(.cta) > a, .scrolled .menu > li > .parent { color: #333; }
   .has-sub.esc > .sub { display: none !important; }
   .sub-toggle { display: none; }
-  .hd { max-width: 1200px; width: 90%; margin: 0 auto; height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .hd { max-width: var(--fp-container); width: 92%; margin: 0 auto; height: 90px; display: flex; align-items: center; justify-content: space-between; gap: 24px; transition: height 300ms var(--fp-ease-out); }
+  .scrolled .hd { height: 72px; }
   .logo { flex-shrink: 0; }
-  .logo img { height: 36px; width: auto; display: block; }
-  .menu { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 22px; }
-  .menu > li { position: relative; }
-  .menu > li > a, .menu > li > .parent { color: #fff; font: 600 14px/1 Poppins, sans-serif; background: none; border: 0; padding: 38px 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
-  .menu > li.has-sub > a::after, .menu > li.has-sub > .parent::after { content: ''; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); }
-  .menu > li > a:hover, .menu > li > .parent:hover { opacity: 0.75; }
-  .menu > li.cta > a { background: #ffcc00; color: #000 !important; border-radius: 8px; padding: 10px 30px !important; }
-  .sub { list-style: none; margin: 0; padding: 12px 0; position: absolute; top: 100%; left: 0; width: 300px; background: #1b2750; border-top: 3px solid #facc33; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); display: none; }
-  .sub .sub { top: -15px; left: 100%; }
-  /* display:none (not visibility) so closed fly-outs never widen the page */
-  @media (min-width: 981px) { .has-sub:hover > .sub, .has-sub:focus-within > .sub { display: block; } }
-  .sub a, .sub .parent { display: block; color: #fff; font: 600 14px/1.4 Poppins, sans-serif; padding: 8px 20px; text-decoration: none; }
-  .sub a:hover { background: rgba(255, 255, 255, 0.05); opacity: 0.8; }
-  .burger { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
-  .burger span { display: block; width: 26px; height: 3px; background: #ffcc00; margin: 5px 0; }
+  .logo img { height: 36px; width: auto; display: block; transform-origin: left center; transition: transform 300ms var(--fp-ease-out); }
+  .scrolled .logo img { transform: scale(0.9); }
+  nav { height: 100%; }
+  .menu { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: clamp(12px, 1.4vw, 28px); height: 100%; }
+  .menu > li { position: relative; height: 100%; display: flex; align-items: center; }
+  .menu > li > a:not(.btn), .menu > li > .parent { position: relative; color: #fff; font: 500 15px/1 Poppins, sans-serif; white-space: nowrap; background: none; border: 0; padding: 8px 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; transition: color var(--fp-dur-xs); }
+  .scrolled .menu > li > a:not(.btn), .scrolled .menu > li > .parent { color: var(--fp-navy); }
+  .menu > li.has-sub > a::after, .menu > li.has-sub > .parent::after { content: ''; width: 6px; height: 6px; margin-left: 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-3px); }
+  /* Yellow underline grows from the centre; the current section keeps it. */
+  .menu > li > a:not(.btn)::before, .menu > li > .parent::before { content: ''; position: absolute; left: 0; right: 14px; bottom: 0; height: 2px; background: var(--fp-yellow); transform: scaleX(0); transition: transform var(--fp-dur-sm) var(--fp-ease-out); }
+  .menu > li:not(.has-sub) > a::before { right: 0; }
+  .menu > li:hover > a::before, .menu > li:hover > .parent::before, .menu > li:focus-within > a::before, .menu > li:focus-within > .parent::before, .menu > li.is-current > a::before, .menu > li.is-current > .parent::before { transform: scaleX(1); }
+  .sub { list-style: none; margin: 0; padding: 12px 0; position: absolute; top: 100%; left: 0; width: 300px; background: var(--fp-navy); border-top: 3px solid var(--fp-yellow); border-radius: 0 0 var(--fp-radius-card) var(--fp-radius-card); box-shadow: var(--fp-shadow-2); }
+  .menu > li:nth-last-child(-n + 3) > .sub:not(.mega) { left: auto; right: 0; }
+  .sub a, .sub .parent { display: block; color: #fff; font: 500 14px/1.4 Poppins, sans-serif; padding: 8px 20px; text-decoration: none; transition: background-color var(--fp-dur-xs), color var(--fp-dur-xs); }
+  .sub a:hover, .sub a:focus-visible { background: rgba(255, 255, 255, 0.06); color: var(--fp-yellow); }
+  .burger { display: none; background: none; border: 0; cursor: pointer; padding: 10px; position: relative; z-index: 3; }
+  .burger span { display: block; width: 26px; height: 3px; background: var(--fp-yellow); margin: 5px 0; border-radius: 2px; transition: transform 250ms var(--fp-ease-out), opacity 250ms; }
+  .nav-backdrop { display: none; }
 
-  @media (max-width: 980px) {
+  /* Mega menu */
+  .mega { display: grid; grid-template-columns: 300px 1fr; width: 760px; padding: 16px 0; }
+  .menu > li:nth-child(3) > .mega { left: 50%; margin-left: -380px; }
+  .mega-list { list-style: none; margin: 0; padding: 0; border-right: 1px solid rgba(255, 255, 255, 0.1); }
+  .mega-sub { list-style: none; margin: 0; padding: 0 0 4px 16px; }
+  .mega-sub a { font-size: 13px; padding-block: 4px; opacity: 0.85; }
+  .mega-bar { position: absolute; left: 0; top: 0; width: 3px; height: 1px; background: var(--fp-yellow); transform-origin: top; transition: transform 200ms var(--fp-ease-out); }
+  .mega-previews { display: grid; padding: 8px 24px; }
+  .mega-prev { grid-area: 1 / 1; display: flex; gap: 16px; align-items: flex-start; opacity: 0; transform: translateX(8px); visibility: hidden; transition: opacity 200ms var(--fp-ease-out), transform 200ms var(--fp-ease-out), visibility 0s 200ms; }
+  .mega-prev.is-active { opacity: 1; transform: none; visibility: inherit; transition-delay: 0s; }
+  .mega-prev img { width: 120px; height: 120px; object-fit: contain; border-radius: 8px; background: rgba(255, 255, 255, 0.06); flex-shrink: 0; }
+  .mega-prev p { color: rgba(255, 255, 255, 0.85); font-size: 14px; line-height: 1.6; margin: 0 0 8px; }
+  .mega-prev .mega-title { color: #fff; font-weight: 600; font-size: 16px; }
+  .mega-prev .link-arrow { display: inline-flex; padding: 0; color: var(--fp-yellow); font-weight: 600; }
+  .mega-prev .link-arrow:hover { background-color: transparent; }
+
+  @media (min-width: 1201px) {
+    /* Hover intent: opens 80 ms after the pointer arrives, closes 150 ms after it leaves. */
+    .menu > li > .sub { visibility: hidden; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: opacity 160ms var(--fp-ease-out) 150ms, transform 160ms var(--fp-ease-out) 150ms, visibility 0s 310ms; }
+    .menu > li:hover > .sub, .menu > li:focus-within > .sub { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition: opacity 220ms var(--fp-ease-out) 80ms, transform 220ms var(--fp-ease-out) 80ms, visibility 0s 80ms; }
+    .menu > li > ul.sub > li { opacity: 0; transform: translateY(-4px); transition: opacity 200ms var(--fp-ease-out), transform 200ms var(--fp-ease-out); }
+    .menu > li:hover > ul.sub > li, .menu > li:focus-within > ul.sub > li { opacity: 1; transform: none; transition-delay: calc(80ms + min(var(--k), 7) * 30ms); }
+    /* Third-level fly-outs: display:none (not visibility) so closed ones never widen the page. */
+    .sub .sub { display: none; top: -15px; left: 100%; }
+    .sub .has-sub:hover > .sub, .sub .has-sub:focus-within > .sub { display: block; }
+  }
+
+  @media (max-width: 1200px) {
     .burger { display: block; }
-    nav { display: none; position: absolute; top: 90px; left: 0; right: 0; background: #1b2750; border-top: 3px solid #facc33; max-height: calc(100vh - 90px); overflow: auto; }
-    :global(body.nav-open) nav { display: block; }
-    .menu { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 5%; }
-    .menu > li > a, .menu > li > .parent { padding: 12px 0; }
-    .sub, .sub .sub { position: static; opacity: 1; visibility: visible; width: auto; border: 0; box-shadow: none; background: none; padding: 0 0 0 16px; display: none; }
-    .has-sub.open > .sub { display: block; }
-    .has-sub { position: relative; }
-    .sub-toggle { display: block; position: absolute; right: 0; top: 4px; width: 40px; height: 36px; background: none; border: 0; cursor: pointer; color: #fff; }
-    .sub-toggle::after { content: ''; display: block; margin: auto; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.2s; }
-    .sub-toggle[aria-expanded='true']::after { transform: rotate(-135deg); }
+    .burger[aria-expanded='true'] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger[aria-expanded='true'] span:nth-child(2) { opacity: 0; }
+    .burger[aria-expanded='true'] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 1; background: rgba(9, 18, 43, 0.5); opacity: 0; visibility: hidden; transition: opacity 200ms, visibility 0s 200ms; }
+    :global(body.nav-open) .nav-backdrop { opacity: 1; visibility: visible; transition-delay: 0s; }
+    :global(body.nav-open) { overflow: hidden; }
+    nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 2; height: auto; width: min(420px, 100vw); background: var(--fp-navy); padding: 84px 24px 24px; overflow-y: auto; overscroll-behavior: contain; display: none; transform: translateX(100%); transition: transform 320ms var(--fp-ease-in-out), display 320ms allow-discrete; }
+    /* display:none while closed so the off-canvas panel never widens the page; @starting-style animates it in. */
+    :global(body.nav-open) nav { display: block; transform: none; }
+    @starting-style { :global(body.nav-open) nav { transform: translateX(100%); } }
+    :global(body.nav-open) .burger span { background: var(--fp-yellow); }
+    .menu { flex-direction: column; align-items: stretch; gap: 0; height: auto; min-height: 100%; }
+    .menu > li { height: auto; display: block; opacity: 0; transform: translateX(12px); transition: opacity 250ms var(--fp-ease-out), transform 250ms var(--fp-ease-out); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    :global(body.nav-open) .menu > li { opacity: 1; transform: none; transition-delay: calc(120ms + var(--k) * 40ms); }
+    .menu > li > a:not(.btn), .menu > li > .parent, .scrolled .menu > li > a:not(.btn), .scrolled .menu > li > .parent { color: #fff; padding: 14px 0; font-size: 16px; min-height: 48px; }
+    .menu > li > a::before, .menu > li > .parent::before { content: none; }
     .menu > li.has-sub > a::after, .menu > li.has-sub > .parent::after { content: none; }
-    .scrolled .menu > li:not(.cta) > a, .scrolled .menu > li > .parent { color: #fff; }
-    .cta { padding: 12px 0; }
+    /* Accordions: grid-template-rows 0fr → 1fr, no height measuring. */
+    .has-sub { display: grid !important; grid-template-columns: 1fr 48px; grid-template-rows: auto 0fr; transition: grid-template-rows 250ms var(--fp-ease-out), opacity 250ms, transform 250ms; }
+    .has-sub.open { grid-template-rows: auto 1fr; }
+    .sub, .sub .sub, .mega { grid-column: 1 / -1; position: static; display: block; width: auto; margin: 0; padding: 0 0 0 12px; min-height: 0; overflow: hidden; border: 0; border-radius: 0; box-shadow: none; background: none; visibility: hidden; transition: visibility 0s 250ms; }
+    .has-sub.open > .sub { visibility: inherit; transition-delay: 0s; }
+    .mega-list { border: 0; padding-bottom: 8px; }
+    .mega-bar, .mega-previews { display: none; }
+    .sub a, .sub .parent { padding: 10px 0; }
+    .sub-toggle { display: block; width: 48px; height: 48px; background: none; border: 0; cursor: pointer; color: #fff; }
+    .sub-toggle::after { content: ''; display: block; margin: auto; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 250ms var(--fp-ease-out); }
+    .sub-toggle[aria-expanded='true']::after { transform: rotate(-135deg); }
+    .cta { margin-top: auto; padding: 24px 0 0; border: 0 !important; }
+    .cta .btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu > li, .menu > li > ul.sub > li, nav, .mega-prev { transform: none !important; }
   }
 </style>

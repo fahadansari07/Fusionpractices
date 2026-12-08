@@ -21,13 +21,13 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export const local = (s: string) => s
   .replaceAll('https://fusionpractices.com/wp-content/', '/wp-content/')
   .replace(/href="https?:\/\/(?:www\.)?fusionpractices\.com\//g, 'href="/')
-  .replace(/href="\/contact\/?"/g, 'href="/contact-us/"')
+  .replace(/href="\/contact(?:-us)?\/?"/g, 'href="/contact-us/"')
   .replace(/href="\/oracle-cloud-epm\/"/g, 'href="/oracle-cloud-epm-implementation/"');
-// WP card format: "Sep 24, 2026 | Blogs, Cloud Transformation".
+// Card meta: date and first category only (UI/UX §9.3; the full list stays in data-cats for filtering).
 const fmt = (d: string) => new Date(`${d}Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 export const card = (p: Rec) =>
-  `<article class="card" data-cats="${esc(p.categories.map(decode).join('|'))}">${p.ogImage ? `<a href="${p.path}" tabindex="-1" aria-hidden="true"><img src="${esc(local(p.ogImage))}" alt="" loading="lazy" width="400" height="225"></a>` : ''}<div class="body"><p class="meta"><time datetime="${p.date}">${fmt(p.date)}</time> | ${esc(p.categories.map(decode).join(', '))}</p><h3><a href="${p.path}">${esc(decode(p.wpTitle))}</a></h3><p>${esc(p.description)}</p></div></article>`;
+  `<article class="card" data-cats="${esc(p.categories.map(decode).join('|'))}">${p.ogImage ? `<a href="${p.path}" tabindex="-1" aria-hidden="true"><img src="${esc(local(p.ogImage))}" alt="" loading="lazy" width="400" height="225"></a>` : ''}<div class="body"><p class="meta"><time datetime="${p.date}">${fmt(p.date)}</time>${p.categories[0] ? ` | ${esc(decode(p.categories[0]))}` : ''}</p><h3><a href="${p.path}">${esc(decode(p.wpTitle))}</a></h3><p>${esc(p.description)}</p></div></article>`;
 
 // Three posts sharing the most categories with this one, newest first (falls back to the latest posts).
 export const related = (p: Rec) => posts

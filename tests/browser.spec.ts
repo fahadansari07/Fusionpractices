@@ -44,15 +44,35 @@ test.describe('5 Navigation and interactions', () => {
     await expect(page.locator('#main-nav')).toBeHidden();
   });
 
-  test('hero and testimonial sliders have dots that change slide; autoplay advances', async ({ page }) => {
+  test('hero and testimonial carousels have progress tabs that change slide; autoplay advances', async ({ page }) => {
     await page.goto('/');
-    const dots = page.locator('.dots');
-    await expect(dots).toHaveCount(2);
-    const hero = dots.first();
-    await hero.locator('button').nth(2).click();
-    await expect(hero.locator('button').nth(2)).toHaveAttribute('aria-current', 'true');
+    const navs = page.locator('.car-nav');
+    await expect(navs).toHaveCount(2);
+    const hero = navs.first();
+    await hero.locator('.car-tab').nth(2).click();
+    await expect(hero.locator('.car-tab').nth(2)).toHaveAttribute('aria-current', 'true');
+    await expect(page.locator('.car-hero .slide.is-active')).toHaveCount(1);
     await page.mouse.move(5, 5); // un-hover so autoplay resumes
-    await expect(hero.locator('button').nth(3)).toHaveAttribute('aria-current', 'true', { timeout: 8000 });
+    await expect(hero.locator('.car-tab').nth(3)).toHaveAttribute('aria-current', 'true', { timeout: 10000 });
+  });
+
+  test('product showcase tabs switch panels with arrow keys', async ({ page }) => {
+    await page.goto('/');
+    const tabs = page.locator('.ps [role=tab]');
+    await expect(tabs).toHaveCount(10);
+    await tabs.first().focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(1)).toBeFocused();
+    await expect(page.locator('.ps-panel.is-active')).toHaveAttribute('id', await tabs.nth(1).getAttribute('aria-controls') ?? '');
+  });
+
+  test('service page section nav highlights the section scrolled to', async ({ page }) => {
+    await page.goto('/oracle-cloud-implementation/');
+    const link = page.locator('.section-nav a').nth(2);
+    await link.click();
+    await expect(link).toHaveAttribute('aria-current', 'true');
+    expect(await page.evaluate(() => location.hash)).toBe('#oic-solutions');
   });
 
   test('logo carousel animates and counters count up', async ({ page }) => {
@@ -78,9 +98,10 @@ test.describe('5 Navigation and interactions', () => {
     const all = await cards.count();
     expect(all).toBeGreaterThan(90);
     await page.click('button.tab[data-filter="Knowledge Articles"]');
-    const visible = await page.locator('#blog-list .card:visible').count();
-    expect(visible).toBeGreaterThan(0);
-    expect(visible).toBeLessThan(all);
+    // The list updates inside a View Transition (async), so wait for it.
+    await expect.poll(() => page.locator('#blog-list .card:visible').count()).toBeLessThan(all);
+    expect(await page.locator('#blog-list .card:visible').count()).toBeGreaterThan(0);
+    await expect(page.locator('#blog-count')).toContainText('posts shown');
     await page.click('button.tab[data-filter=""]');
     await expect(page.locator('#blog-list .card:visible')).toHaveCount(all);
   });

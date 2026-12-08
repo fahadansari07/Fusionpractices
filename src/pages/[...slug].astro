@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import { isNoindex } from '../lib/noindex.mjs';
-import { org } from '../data/nav';
+import { org, mainNav } from '../data/nav';
 import { records, posts, decode, card, local, related, type Rec } from '../lib/content';
+import { products } from '../lib/products';
 
 export function getStaticPaths() {
   return records.map((rec) => ({ params: { slug: rec.path.replace(/^\/|\/$/g, '') || undefined }, props: { rec } }));
@@ -22,6 +23,10 @@ if (rec.path === '/blogs/') {
     .replace(/<a class="btn" href="" style="([^"]*)">For Business Users<\/a>/, (_, st) => `${tab('All', '', st, true)} ${tab('For Business Users', 'For Business Users', st)}`)
     .replace(/<a class="btn" href="" style="([^"]*)">Knowledge Articles<\/a>/, (_, st) => tab('Knowledge Articles', 'Knowledge Articles', st))
     .replace(/(<div class="r"[^>]*>)\s*<\/div>\s*<\/section>\s*<\/div>\s*<\/div>\s*$/, `$1<div class="c" style="--w:100%"><div class="m blog cards" id="blog-list">${posts.map(card).join('')}</div></div></div></section></div></div>`);
+  // §13.1: the three tabs (split over two Divi columns) become one segmented control with a live result count.
+  const tabs = [...source.matchAll(/<button type="button" class="btn tab"[^>]*>[^<]*<\/button>/g)].map((m) => m[0].replace(/ style="[^"]*"/, ''));
+  source = source.replace(/<div class="r"[^>]*>(?:(?!<\/section>)[\s\S])*class="btn tab"(?:(?!<\/section>)[\s\S])*?(?=<\/section>)/,
+    `<div class="r"><div class="c"><div class="seg" role="group" aria-label="Filter posts">${tabs.join('')}<span class="seg-pill" aria-hidden="true"></span></div><p class="sr-only" id="blog-count" aria-live="polite"></p></div></div>`);
 }
 if (rec.type === 'post') {
   // Comments are not migrated: drop the "Comments (0)" meta tile and share its width among the other three.
@@ -71,6 +76,75 @@ const breadcrumbs: [string, string][] = rec.type === 'post'
       const r = byPath.get(p);
       return r ? [[decode(r.wpTitle).trim(), p] as [string, string]] : [];
     });
+// ---- UI/UX enhancement pass (see "Claude Code Prompt - Fusion Practices UI UX Enhancement.md") ----
+const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+// §4.4 #2: counters drop the captured grey; bands on a photo or dark colour get the light-on-dark stats style.
+html = html.replace(/<p class="num" style="color:rgb\(102, 102, 102\)">/g, '<p class="num">');
+html = html.replace(/<section class="s"([^>]*)>(?=(?:(?!<\/section>)[\s\S])*?class="m counter")/g, (m, a: string) => {
+  const rgb = a.match(/background-color:rgba?\((\d+), (\d+), (\d+)/)?.slice(1).map(Number);
+  const dark = /background-image:url/.test(a) || (!!rgb && 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] < 90);
+  return dark ? `<section class="s stats-band"${a}>` : m;
+});
+// §18: the first hero image loads eagerly with high priority (LCP); everything else stays lazy.
+if (html.search(/<img[^>]* loading="lazy"/) > -1 && html.search(/<img[^>]* loading="lazy"/) < html.indexOf('</section>')) {
+  html = html.replace(/<img([^>]*?) loading="lazy"/, '<img$1 loading="eager" fetchpriority="high"');
+}
+// §4.4 #4: the about-us ghost "Who we are" watermark duplicated the real heading; removed.
+html = html.replace(/<div class="m text"[^>]*color:rgba\(10, 10, 10, 0\.03\)[^>]*>\s*<div>[\s\S]*?<\/div>\s*<\/div>/, '');
+// §7.2: visible breadcrumb in the inner-page hero (same trail as the BreadcrumbList JSON-LD).
+if (breadcrumbs.length) {
+  const trail = [['Home', '/'], ...breadcrumbs].map(([n, p], i, all) => i === all.length - 1
+    ? `<li aria-current="page">${attr(n)}</li>` : `<li><a href="${attr(p)}">${attr(n)}</a></li>`).join('');
+  html = html.replace(/(<div class="m fullwidth_header[^>]*>\s*<div>\s*<div>\s*<div>)/, `$1<nav class="crumbs" aria-label="Breadcrumb"><ol>${trail}</ol></nav>`);
+}
+// §10.4: an in-page anchor row (a section holding only links to this page's sections) becomes the sticky section nav.
+const sectionNav = (items: [string, string][]) => `<nav class="section-nav" aria-label="On this page"><div class="sn-in">`
+  + `<button type="button" class="sn-arrow sn-prev" aria-label="Scroll section links left" hidden></button><div class="sn-scroll"><ul>`
+  + items.map(([label, href]) => `<li><a href="${attr(href)}">${label}</a></li>`).join('')
+  + `</ul><span class="sn-bar" aria-hidden="true"></span></div><button type="button" class="sn-arrow sn-next" aria-label="Scroll section links right" hidden></button></div></nav>`;
+let hasNav = false;
+html = html.replace(/<section[^>]*>(?:(?!<\/section>)[\s\S])*<\/section>/g, (sec) => {
+  if (hasNav) return sec;
+  const links = [...sec.matchAll(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[2].replace(/<[^>]+>/g, '').trim(), m[1]] as [string, string]);
+  const text = sec.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (links.length < 3 || !links.every(([, h]) => h.startsWith(`${rec.path}#`)) || text !== links.map(([l]) => l).join(' ')) return sec;
+  hasNav = true;
+  return sectionNav(links);
+});
+if (!hasNav && (rec.path === '/azure/' || rec.path === '/products-and-accelerators/')) {
+  const items = mainNav.find((n) => n.href === rec.path)?.children?.map((c) => [c.label, c.href!] as [string, string]) ?? [];
+  html = html.replace('</section>', `</section>${sectionNav(items)}`);
+}
+// §13.4: a post's three coloured meta tiles (author, date, categories) become one chip row under the H1.
+if (rec.type === 'post') {
+  let meta = '';
+  html = html.replace(/<section[^>]*>(?:(?!<\/section>)[\s\S])*?rgb\(224, 153, 0\);--w:33\.33%(?:(?!<\/section>)[\s\S])*<\/section>/, (sec) => {
+    const [author, date, cats] = [...sec.matchAll(/<h4[^>]*>([\s\S]*?)<\/h4>/g)].map((m) => m[1].trim());
+    if (!cats) return sec;
+    const links = cats.split(/\s*,\s*/);
+    meta = `<ul class="post-meta"><li>${author}</li><li><time datetime="${rec.date}">${date}</time></li>${links.slice(0, 3).map((l) => `<li>${l}</li>`).join('')}`
+      + (links.length > 3 ? `<li title="${attr(links.slice(3).map((l) => l.replace(/<[^>]+>/g, '')).join(', '))}">+${links.length - 3}</li>` : '') + '</ul>';
+    return '';
+  });
+  html = html.replace('</h1>', `</h1>${meta}`);
+}
+// §10.1: home "Products and Accelerators" becomes a tabbed showcase built from the products page; the blocked
+// Vimeo embed moves behind a click-to-load "Watch overview" button.
+if (rec.path === '/') {
+  const video = html.match(/<iframe src="(https:\/\/player\.vimeo\.com\/[^"]+)"/)?.[1];
+  const showcase = `<section class="s product-showcase"><div class="r"><div class="c">`
+    + `<div class="ps-head"><h2>Products and Accelerators</h2>${video ? `<button type="button" class="btn btn-outline" data-video="${attr(video)}">Watch overview</button>` : ''}</div>`
+    + `<div class="ps"><div class="ps-tabs" role="tablist" aria-label="Products and Accelerators" aria-orientation="vertical">`
+    + products.map((p, i) => `<button type="button" role="tab" id="ps-tab-${p.id}" aria-controls="ps-panel-${p.id}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${p.name}</button>`).join('')
+    + `<span class="ps-bar" aria-hidden="true"></span></div><div class="ps-panels">`
+    + products.map((p, i) => `<div class="ps-panel${i ? '' : ' is-active'}" role="tabpanel" id="ps-panel-${p.id}" aria-labelledby="ps-tab-${p.id}">`
+      + (p.image ? `<div class="ps-img"><img src="${attr(p.image)}" alt="" width="540" height="540" loading="lazy" decoding="async"></div>` : '')
+      + `<div class="ps-text"><h3>${p.name}</h3><p class="ps-tag">${p.tagline}</p><ul class="check-list">${p.bullets.map((b) => `<li>${b}</li>`).join('')}</ul>`
+      + `<a class="link-arrow" href="${p.href}">Know More<span class="sr-only"> about ${p.name}</span></a></div></div>`).join('')
+    + `</div></div></div></div></section>`;
+  if (products.length) html = html.replace(/<section(?:(?!<\/section>|<section)[\s\S])*>Products and Accelerators<\/h2>(?:(?!<\/section>)[\s\S])*<\/section>/, showcase);
+}
+
 const jsonLd = rec.type === 'post'
   ? [{ '@type': 'BlogPosting', '@id': `${url}#article`, mainEntityOfPage: url, headline: title, description: rec.description || undefined, image: rec.ogImage || undefined, datePublished: rec.date, dateModified: rec.modified, articleSection: rec.categories.map(decode), author: { '@id': `${org.url}#organization` }, publisher: { '@id': `${org.url}#organization` } }]
   : [{ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: decode(rec.title), description: rec.description || undefined, isPartOf: { '@id': `${org.url}#website` }, ...(breadcrumbs.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}), dateModified: rec.modified }];

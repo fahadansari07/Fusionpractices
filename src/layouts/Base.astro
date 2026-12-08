@@ -10,6 +10,7 @@ import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
 import '../styles/global.css';
+import '../styles/ui.css';
 
 interface Props {
   title: string;
@@ -45,6 +46,8 @@ const graph = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Reveal styles apply only when JS runs, so content stays visible without it (UI/UX §0.10). -->
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
@@ -66,12 +69,12 @@ const graph = [
     <link rel="alternate" type="application/rss+xml" title="Fusion Practices » Feed" href="/feed/" />
     <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
   </head>
-  <body>
+  <body data-type={type}>
     <a class="skip" href="#content">Skip to content</a>
     <Header />
     <main id="content"><slot /></main>
     <Footer />
     <ConsentBanner />
-    <script>import '../scripts/enhance';</script>
+    <script>import '../scripts/motion/index';</script>
   </body>
 </html>
