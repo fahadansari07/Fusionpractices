@@ -3,6 +3,7 @@
 // text length of <main> must be within 5 % of WP's #main-content. Results: migration/content-parity.csv.
 import fs from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { v3 } from '../src/data/content-v3';
 
 const CAP = 'migration/wp-capture';
 const dirs = fs.existsSync(CAP) ? fs.readdirSync(CAP).filter((d) => fs.existsSync(`${CAP}/${d}/main.html`)) : [];
@@ -26,6 +27,8 @@ test('content parity with the WordPress capture', async ({ page, request }) => {
     const info = JSON.parse(fs.readFileSync(`${CAP}/${d}/info.json`, 'utf8'));
     const path = new URL(info.url).pathname;
     if ((await request.get(path, { maxRedirects: 0 })).status() !== 200) { rows.push(`${path},,,,,not built (awaiting decision)`); continue; }
+    // Pages rewritten from Website content v3 (SEO and GEO) differ from WordPress on purpose.
+    if (v3[path]) { rows.push(`${path},,,,,rewritten (content v3)`); continue; }
     await page.setContent(`<main>${fs.readFileSync(`${CAP}/${d}/main.html`, 'utf8')}</main>`, { waitUntil: 'domcontentloaded' });
     const wpChars = await page.evaluate(textLen);
     const wpCardTitles = new Set((await page.locator('article.et_pb_post :is(h2,h3)').allTextContents()).map(norm));

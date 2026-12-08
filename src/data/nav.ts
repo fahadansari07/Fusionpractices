@@ -21,7 +21,7 @@ export const mainNav: NavItem[] = [
           { label: 'Insurance', href: '/insurance-expertise/' },
           { label: 'IFRS 17 Testing', href: '/ifrs-17-testing-application/' },
           { label: 'IFRS 17 Transition', href: '/ifrs-17-think-beyond-csm/' },
-          { label: 'IR35 Regulation', href: '/ir35-regulation-compliance/' },
+          { label: 'IR35 Compliance', href: '/ir35-regulation-compliance/' },
           { label: 'Transition from IAS 17 to IFRS 16', href: '/ifrs-16/' },
         ],
       },
@@ -29,7 +29,7 @@ export const mainNav: NavItem[] = [
         label: 'Expertise in Education',
         children: [
           { label: 'Higher Education', href: '/higher-education-transformation/' },
-          { label: 'Grants Now', href: 'https://grantsnow.co.uk/' },
+          { label: 'GrantsNow', href: 'https://grantsnow.co.uk/' },
         ],
       },
       { label: 'Expertise in Financial Services Sector', href: '/financial-services-sector-expertise/' },
@@ -39,9 +39,9 @@ export const mainNav: NavItem[] = [
     label: 'Products and Accelerators',
     href: '/products-and-accelerators/',
     children: [
-      ['CloudDMate', 'cloudDmate'], ['Cloud Test Mate', 'cloudtestmate'], ['Cloud Report Mate', 'cloudreportmate'],
-      ['Fusion IQ', 'fusioniq'], ['Fusion Change Intelligence', 'fusionchangeintelligence'], ['Fusion Align', 'fusionalign'],
-      ['Fusion DayOne', 'fusiondayone'], ['Impact IQ', 'impactiq'], ['Fusion Horizon', 'fusionhorizon'], ['GrantsNow', 'grantsnow'],
+      ['CloudDMate', 'cloudDmate'], ['CloudTestMate', 'cloudtestmate'], ['CloudReportMate', 'cloudreportmate'],
+      ['FusionIQ', 'fusioniq'], ['Fusion Change Intelligence', 'fusionchangeintelligence'], ['Fusion Align', 'fusionalign'],
+      ['Fusion DayOne', 'fusiondayone'], ['ImpactIQ', 'impactiq'], ['Fusion Horizon', 'fusionhorizon'], ['GrantsNow', 'grantsnow'],
     ].map(([label, id]) => ({ label, href: `/products-and-accelerators/#${id}` })),
   },
   {
@@ -94,9 +94,9 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   {
     title: 'Industry Solutions',
     links: [
-      { label: 'IFRS17 Transition', href: '/ifrs-17-think-beyond-csm/' },
+      { label: 'IFRS 17 Transition', href: '/ifrs-17-think-beyond-csm/' },
       { label: 'IFRS 17 Testing', href: '/ifrs-17-testing-application/' },
-      { label: 'IR35 Regulation', href: '/ir35-regulation-compliance/' },
+      { label: 'IR35 Compliance', href: '/ir35-regulation-compliance/' },
       { label: 'Transition From IAS 17 to IFRS 16', href: '/ifrs-16/' },
       { label: 'GrantsNow', href: 'https://grantsnow.co.uk/' },
     ],
@@ -123,6 +123,9 @@ export const social = [
 export const org = {
   name: 'Fusion Practices',
   legalName: 'Fusion Practices Limited',
+  foundingDate: '2009',
+  // Website content v3 footer statement: the one-line definition reused in the footer and Organization schema.
+  description: 'Fusion Practices is an Oracle Cloud consultancy and implementation partner, founded in 2009. We implement and support Oracle Fusion Cloud ERP, HCM and EPM, and build Microsoft Azure data platforms around them.',
   url: 'https://fusionpractices.com/',
   logo: 'https://fusionpractices.com/wp-content/uploads/2026/07/FP_logo_W.png',
   email: 'contact@fusionpractices.com',

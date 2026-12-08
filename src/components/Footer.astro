@@ -1,5 +1,5 @@
 ---
-import { footerColumns, social, contactLink } from '../data/nav';
+import { footerColumns, social, contactLink, org } from '../data/nav';
 // Simple-icons style glyphs for the four social profiles (§9.6), keyed by label.
 const icons: Record<string, string> = {
   LinkedIn: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z',
@@ -12,6 +12,7 @@ const icons: Record<string, string> = {
   <div class="brand">
     <a href="/" aria-label="Fusion Practices home"><img src="/wp-content/uploads/2026/07/FP_logo_W.png" alt="Fusion Practices" width="244" height="36" loading="lazy" decoding="async" /></a>
     <a class="btn btn-primary btn-sm" href={contactLink.href}>{contactLink.label}</a>
+    <p class="about">{org.description} 350+ projects. 300+ consultants. Offices in the UK, India and the US.</p>
   </div>
   <div class="cols">
     {footerColumns.map((col) => (
@@ -32,7 +33,7 @@ const icons: Record<string, string> = {
       </div>
     ))}
   </div>
-  <div class="bottom"><p>Copyright © Fusion Practices LTD</p></div>
+  <div class="bottom"><p>ISO 9001:2015 · ISO 14001:2015 · ISO 27001 · Cyber Essentials Plus<span>Copyright © Fusion Practices Limited</span></p></div>
 </footer>
 
 <style>
@@ -41,6 +42,7 @@ const icons: Record<string, string> = {
   .brand { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 40px 0 28px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
   .brand img { height: 36px; width: auto; display: block; }
   .brand .btn { margin: 0; }
+  .brand .about { flex: 1 0 100%; margin: 0; max-width: 80ch; color: rgba(255, 255, 255, 0.75); font-size: 14px; line-height: 1.6; }
   .cols { padding: 40px 0 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
   h2 { color: #fff; font-size: 22px; font-weight: 500; margin: 0 0 16px; }
   ul { list-style: none; padding: 0; margin: 0; }
@@ -57,7 +59,7 @@ const icons: Record<string, string> = {
   .social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.3); background: none; transition: background-color 200ms, color 200ms, border-color 200ms, transform 200ms var(--fp-ease-out); }
   .social a:hover, .social a:focus-visible { background: var(--fp-yellow); border-color: var(--fp-yellow); color: var(--fp-navy); transform: translateY(-2px); }
   .bottom { background: var(--fp-footer-bottom); }
-  .bottom p { max-width: 1080px; width: 80%; margin: 0 auto; padding: 15px 0; color: rgba(255, 255, 255, 0.6); font-size: 14px; }
+  .bottom p { max-width: 1080px; width: 80%; margin: 0 auto; padding: 15px 0; color: rgba(255, 255, 255, 0.6); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
   @media (max-width: 780px) { .cols { grid-template-columns: 1fr; } }
   @media (hover: none) { li a:hover, .social a:hover { transform: none; } }
 </style>

@@ -32,7 +32,7 @@ const ogImage = new URL(image || '/wp-content/uploads/2023/01/FP_Logo_MS_O_blk.p
 const iso = (d?: string) => (d ? new Date(/[Z+]/.test(d.slice(10)) ? d : `${d}Z`).toISOString() : undefined);
 
 const graph = [
-  { '@type': 'Organization', '@id': `${org.url}#organization`, name: org.name, legalName: org.legalName, url: org.url, logo: org.logo, email: org.email, telephone: org.telephone, address: { '@type': 'PostalAddress', ...org.address }, sameAs: social.map((s) => s.href) },
+  { '@type': 'Organization', '@id': `${org.url}#organization`, name: org.name, legalName: org.legalName, description: org.description, foundingDate: org.foundingDate, url: org.url, logo: org.logo, email: org.email, telephone: org.telephone, address: { '@type': 'PostalAddress', ...org.address }, sameAs: social.map((s) => s.href) },
   { '@type': 'WebSite', '@id': `${org.url}#website`, url: org.url, name: org.name, publisher: { '@id': `${org.url}#organization` } },
   ...(breadcrumbs.length ? [{
     '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`,

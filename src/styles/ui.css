@@ -253,3 +253,20 @@ html.js .m.post_content img { animation: fp-fade 500ms var(--fp-ease-out) both; 
   .w > span { transform: none !important; }
   .ps.is-tabs .ps-panel .ps-img { clip-path: none !important; }
 }
+
+/* ---------- Website content v3: answer-first band, FAQs, citations (src/lib/v3.ts) ---------- */
+.s.answer-first { background: var(--fp-bg-soft); }
+.answer-first .r { padding-block: clamp(24px, 4vw, 40px); }
+.answer-first .lead { margin: 0; padding-left: 20px; border-left: 4px solid var(--fp-yellow); color: var(--fp-navy); font-size: clamp(17px, 1.5vw, 19px); line-height: 1.65; }
+.s.faq .r { padding-block: clamp(32px, 5vw, 64px); }
+.s.faq h2 { margin-bottom: 20px; }
+.faq-item { border-radius: var(--fp-radius-card); }
+.faq-item + .faq-item { margin-top: 10px; }
+.faq-item summary { color: var(--fp-navy); }
+.faq-item p { margin: 12px 0 0; }
+sup.cite { font-size: 0.7em; line-height: 0; }
+sup.cite a { text-decoration: none; }
+.answer-first h1 { color: var(--fp-navy); font-size: clamp(26px, 3vw, 36px); line-height: 1.25; margin: 0 0 16px; text-wrap: balance; }
+/* Home "Our customers" (content v3): anonymised client descriptions as a card grid. */
+ul.customers { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+ul.customers li { background: #fff; border-radius: var(--fp-radius-card); padding: 20px 22px; box-shadow: 0 2px 18px rgba(48, 106, 255, 0.08); border-top: 3px solid var(--fp-yellow, #ffcc00); }

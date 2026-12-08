@@ -81,7 +81,7 @@ test.describe('5 Navigation and interactions', () => {
     await expect(marquee).toHaveCSS('animation-name', 'fp-marquee');
     const num = page.locator('.counter .num').first();
     await num.scrollIntoViewIfNeeded();
-    await expect(num).toHaveText('300', { timeout: 5000 });
+    await expect(num).toHaveText('350+', { timeout: 5000 }); // home counter from content v3
   });
 
   test('accordions toggle', async ({ page }) => {

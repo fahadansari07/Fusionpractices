@@ -4,6 +4,8 @@ import { isNoindex } from '../lib/noindex.mjs';
 import { org, mainNav } from '../data/nav';
 import { records, posts, decode, card, local, related, type Rec } from '../lib/content';
 import { products } from '../lib/products';
+import { v3 } from '../data/content-v3';
+import { swap, introSection, faqSection, faqJsonLd, demoteH1, dropPerson } from '../lib/v3';
 
 export function getStaticPaths() {
   return records.map((rec) => ({ params: { slug: rec.path.replace(/^\/|\/$/g, '') || undefined }, props: { rec } }));
@@ -58,6 +60,7 @@ let html = source.replace(/<div class="m blog" data-fp-posts="([^"]*)" data-fp-p
 // a page without one promotes its first heading (class "h2"/"h3"/"h4" keeps that size), and a page with no
 // heading at all (image-only pages) gets a visually hidden H1 with the page title.
 let h1s = 0;
+html = html.replace(/<h1[^>]*>\s*<\/h1>/g, ''); // empty Divi heading modules would otherwise take the H1 slot
 html = html.replace(/<h1([\s>][\s\S]*?)<\/h1>/g, (m, rest: string) => (h1s++ ? `<h2 class="h1"${rest}</h2>` : m));
 if (!h1s) {
   const first = html.match(/<h([2-6])[\s>]/)?.[1];
@@ -145,10 +148,26 @@ if (rec.path === '/') {
   if (products.length) html = html.replace(/<section(?:(?!<\/section>|<section)[\s\S])*>Products and Accelerators<\/h2>(?:(?!<\/section>)[\s\S])*<\/section>/, showcase);
 }
 
+// Website content v3 (SEO and GEO): new copy in the existing layout, an answer-first band under the hero and FAQs.
+const copy = v3[rec.path];
+if (copy) {
+  // The breadcrumb repeats the hero title, so it is kept out of the swap cursor.
+  const crumbs = html.match(/<nav class="crumbs"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  html = swap(crumbs ? html.replace(crumbs, '<!--crumbs-->') : html, copy.swap, rec.path).replace('<!--crumbs-->', crumbs);
+  for (const name of copy.drop ?? []) html = dropPerson(html, name, rec.path);
+  if (copy.h1) html = demoteH1(html);
+  const hero = html.indexOf('</section>') + '</section>'.length;
+  html = html.slice(0, hero) + (copy.intro ? introSection(copy.intro, copy.h1) : '') + html.slice(hero) + faqSection(copy.faqs);
+}
+const metaTitle = copy?.title ?? decode(rec.title);
+const metaDescription = copy?.description ?? rec.description;
+
 const jsonLd = rec.type === 'post'
   ? [{ '@type': 'BlogPosting', '@id': `${url}#article`, mainEntityOfPage: url, headline: title, description: rec.description || undefined, image: rec.ogImage || undefined, datePublished: rec.date, dateModified: rec.modified, articleSection: rec.categories.map(decode), author: { '@id': `${org.url}#organization` }, publisher: { '@id': `${org.url}#organization` } }]
-  : [{ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: decode(rec.title), description: rec.description || undefined, isPartOf: { '@id': `${org.url}#website` }, ...(breadcrumbs.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}), dateModified: rec.modified }];
+  : [{ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: metaTitle, description: metaDescription || undefined, isPartOf: { '@id': `${org.url}#website` }, ...(breadcrumbs.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}), dateModified: rec.modified },
+    ...(copy?.service ? [{ '@type': 'Service', '@id': `${url}#service`, name: copy.service, description: metaDescription, url, provider: { '@id': `${org.url}#organization` } }] : []),
+    ...(copy ? faqJsonLd(copy.faqs, url) : [])];
 ---
-<Base title={decode(rec.title)} description={rec.description} image={rec.ogImage && local(rec.ogImage)} noindex={isNoindex(rec.path)} type={rec.type === 'post' ? 'article' : 'website'} published={rec.type === 'post' ? rec.date : undefined} modified={rec.modified} breadcrumbs={rec.path === '/' ? [] : breadcrumbs} jsonLd={jsonLd}>
+<Base title={metaTitle} description={metaDescription} image={rec.ogImage && local(rec.ogImage)} noindex={isNoindex(rec.path)} type={rec.type === 'post' ? 'article' : 'website'} published={rec.type === 'post' ? rec.date : undefined} modified={rec.modified} breadcrumbs={rec.path === '/' ? [] : breadcrumbs} jsonLd={jsonLd}>
   <Fragment set:html={html} />
 </Base>

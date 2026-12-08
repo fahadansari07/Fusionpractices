@@ -5,12 +5,13 @@
 import { mainNav, contactLink, type NavItem } from '../data/nav';
 import { records, decode } from '../lib/content';
 import { products } from '../lib/products';
+import { v3 } from '../data/content-v3';
 
 const ext = (h?: string) => !!h && h.startsWith('http');
 const path = Astro.url.pathname;
 const hrefs = (n: NavItem): string[] => [n.href?.split('#')[0] ?? '', ...(n.children ?? []).flatMap(hrefs)];
 const isActive = (n: NavItem) => hrefs(n).includes(path);
-const desc = (href?: string) => decode(records.find((r) => r.path === href)?.description ?? '');
+const desc = (href?: string) => (href && v3[href]?.description) || decode(records.find((r) => r.path === href)?.description ?? '');
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 type Preview = { title: string; text: string; href: string; image?: string };
